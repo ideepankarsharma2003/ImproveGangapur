@@ -1,0 +1,1105 @@
+{
+  "villages": [
+    {
+      "id": "gangapur",
+      "code": 55597,
+      "name": {
+        "hi": "गंगापुर कबड़वाल",
+        "en": "Gangapur Kabdwal"
+      },
+      "aliases": [
+        "गंगापुर कबडवाल",
+        "Gangapur Kabdal",
+        "Gangarampur Kabdwal",
+        "Gangapur Khabadwal"
+      ],
+      "summary": {
+        "hi": "ग्राम पंचायत का नाम इसी गाँव से आता है। यहाँ पेयजल, गौशाला, फसल सुरक्षा, भूमि और जलभराव के रिकॉर्ड हैं।",
+        "en": "The village shares its name with the Gram Panchayat. Local records cover drinking water, the cattle shelter, crop protection, land and waterlogging."
+      }
+    },
+    {
+      "id": "indrapur",
+      "code": 55605,
+      "name": {
+        "hi": "इंद्रपुर गड़वाल",
+        "en": "Inderpur Garwal"
+      },
+      "aliases": [
+        "इन्द्रपुर",
+        "इंदरपुर",
+        "इन्द्रपुर-गरवाल",
+        "Indrapur",
+        "Indrapur Garwal",
+        "Indrapur Garhwal"
+      ],
+      "summary": {
+        "hi": "पहला 360° दौरा यहीं से शुरू होगा। गूल का अधूरा हिस्सा, सिंचाई की बारी और घरों में जलापूर्ति की जाँच प्राथमिकता है।",
+        "en": "The first 360° visit starts here. The priority is checking the unfinished channel, irrigation turns, and household water service."
+      }
+    },
+    {
+      "id": "kishana",
+      "code": 55606,
+      "name": {
+        "hi": "किशना नवाड़",
+        "en": "Kishana Newar"
+      },
+      "aliases": [
+        "कृष्णा नवाड़",
+        "कृष्णा नवार",
+        "Krishna Nawad",
+        "Krishna Nawar"
+      ],
+      "summary": {
+        "hi": "लोक निर्माण विभाग ने यहाँ सरकारी नलकूप का संपर्क मार्ग दर्ज किया है। गाँव सिंचाई और जंगल से सटी खेती की जाँच में शामिल है।",
+        "en": "The Public Works Department records an approach road to a government tubewell here. Fieldwork will cover irrigation and forest-edge farmland."
+      },
+      "mapUrl": "https://pwduk.in/im/roadDetail/7860"
+    },
+    {
+      "id": "haripur",
+      "code": 55613,
+      "name": {
+        "hi": "हरीपुर भानदेव",
+        "en": "Haripur Bhandeo"
+      },
+      "aliases": [
+        "हरिपुर भानदेव",
+        "भानदेव नवाड़",
+        "Haripur Bhandev",
+        "Haripur Bandev Newar"
+      ],
+      "summary": {
+        "hi": "स्थानीय बैठक में सिंचाई पाइपलाइन की माँग दर्ज हुई थी। फसल सुरक्षा और घरों में जलापूर्ति की स्थिति भी जाँची जाएगी।",
+        "en": "A block meeting recorded a request for an irrigation pipeline. Fieldwork will also check crop protection and household water service."
+      }
+    },
+    {
+      "id": "bachi",
+      "code": 55616,
+      "name": {
+        "hi": "बच्ची नवाड़",
+        "en": "Bachi Newar"
+      },
+      "aliases": [
+        "बच्ची नवार",
+        "बच्चीनवाड़",
+        "Bachchi Nawad",
+        "BACHHI NAWAR"
+      ],
+      "summary": {
+        "hi": "क्षतिग्रस्त गूलों के पुनर्निर्माण की माँग में गाँव का नाम दर्ज है। नल कनेक्शन और वास्तविक जल सेवा का मिलान भी किया जाएगा।",
+        "en": "The village was named in a request to rebuild damaged irrigation channels. Fieldwork will also compare tap records with actual service."
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "irrigation-access",
+      "tag": "irrigation",
+      "villages": [
+        "gangapur",
+        "indrapur",
+        "kishana",
+        "haripur",
+        "bachi"
+      ],
+      "status": "documented",
+      "title": {
+        "hi": "सिंचाई और नलकूप तक पहुँच",
+        "en": "Irrigation and tubewell access"
+      },
+      "summary": {
+        "hi": "इंद्रपुर की पहले से स्वीकृत 700 मीटर गूल का शेष हिस्सा पूरा करने की माँग 2021 में दर्ज हुई। छोटे किसानों और पट्टेदारों तक पानी पहुँचने की जाँच बाकी है।",
+        "en": "A 2021 public hearing recorded a request to finish the remaining section of Indrapur’s previously approved 700 m irrigation channel. Delivery to small farmers and tenants still needs checking."
+      },
+      "evidence": [
+        {
+          "date": "2021-11-03",
+          "text": {
+            "hi": "जिला जनसुनवाई में पाँचों गाँवों की क्षतिग्रस्त गूलें और इंद्रपुर का अधूरा हिस्सा दर्ज हुआ।",
+            "en": "The district hearing named damaged channels serving all five villages and the unfinished stretch in Indrapur."
+          },
+          "url": "https://kurmanchaltimes.com/the-problem-was-heard-by-the-dm-on-these-issues-of-the-people/",
+          "label": {
+            "hi": "जिला जनसुनवाई",
+            "en": "District hearing"
+          }
+        },
+        {
+          "date": "2021-12-10",
+          "text": {
+            "hi": "क्षेत्र पंचायत बैठक में हरीपुर भानदेव और सार्वजनिक नलकूप संख्या 12 से पाइपलाइन की माँग दर्ज हुई।",
+            "en": "The block meeting recorded requests for a Haripur Bhandev irrigation line and a pipeline from public tubewell No. 12."
+          },
+          "url": "https://pahadvarta.com/during-the-bdc-meeting-this-area-panchayat-member-raised-issue-of-damage-to-crops-from-wild-animals-and-the-matter-of-irrigation-picked-up-by-gram-pradhan/",
+          "label": {
+            "hi": "क्षेत्र पंचायत बैठक",
+            "en": "Block meeting report"
+          }
+        },
+        {
+          "date": "2024-10-28",
+          "text": {
+            "hi": "गौशाला स्थल के नलकूप का अलग विभागीय टेंडर जारी हुआ। कृषि नलकूप से इसका संबंध साबित करने वाला रिकॉर्ड चाहिए।",
+            "en": "A separate tender covered the gaushala-site tubewell. Its relationship to any agricultural tubewell remains unverified."
+          },
+          "url": "https://uktenders.gov.in/nicgep/app?component=%24DirectLink&page=FrontEndLatestActiveTenders&service=direct&sp=S%2FG2xbV7mM21Vwo%2FXlAaAAQ%3D%3D",
+          "label": {
+            "hi": "गौशाला नलकूप टेंडर",
+            "en": "Gaushala tubewell tender"
+          }
+        },
+        {
+          "date": "2025",
+          "text": {
+            "hi": "नाबार्ड की 2025–26 नैनीताल योजना में पाँच हेक्टेयर ड्रिप सिंचाई का इकाई लागत संदर्भ ₹4,70,306 है।",
+            "en": "NABARD’s 2025–26 Nainital plan lists ₹4,70,306 as a unit-cost benchmark for five hectares of drip irrigation."
+          },
+          "url": "https://www.nabard.org/auth/writereaddata/tender/pub_1612241113411235.pdf",
+          "label": {
+            "hi": "नाबार्ड नैनीताल योजना 2025–26",
+            "en": "NABARD Nainital plan 2025–26"
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "text": {
+            "hi": "ग्राम प्रधान ने गूल पुनर्निर्माण और सिंचाई पाइपलाइन की माँग फिर उठाई।",
+            "en": "The Pradhan raised channel reconstruction and irrigation pipelines at a public grievance camp."
+          },
+          "url": "https://kumaonjansandesh.com/crowds-of-petitioners-flock-to-the-jan-jan-ki-sarkar-government-for-the-people-camp-in-haldwani-61-grievances-resolved-on-the-spot/",
+          "label": {
+            "hi": "दिसंबर जनशिविर",
+            "en": "December public camp"
+          }
+        }
+      ],
+      "causes": {
+        "hi": "क्षतिग्रस्त गूल, अंतिम हिस्से तक कम बहाव और पानी की बारी तय करने की प्रक्रिया जाँच के विषय हैं। वास्तविक पानी का समय और बारी का रजिस्टर मिलाएँ।",
+        "en": "Investigate damaged channels, low flow at the tail end and the allocation process. Compare the turn register with actual delivery."
+      },
+      "office": {
+        "hi": "हल्द्वानी सिंचाई या नलकूप खंड, लघु सिंचाई विभाग और ग्राम पंचायत। परिसंपत्ति नंबर से जिम्मेदारी तय करें।",
+        "en": "Haldwani Irrigation or Tubewell Division, Minor Irrigation and the Gram Panchayat. Confirm custody by asset ID."
+      },
+      "measure": {
+        "hi": "एक सिंचाई चक्र में घोषित और मिली बारियाँ गिनें। शुरू, बीच और अंतिम हिस्सों के साथ छोटे किसानों की स्थिति अलग देखें।",
+        "en": "Count scheduled and delivered turns over one irrigation cycle, including small farmers and the head, middle and tail of the system."
+      },
+      "next": {
+        "hi": "गूल की माप पुस्तिका और नलकूप के नियम, शुल्क व बारी का रजिस्टर माँगें। छोटे किसानों और पट्टेदारों से बात करें।",
+        "en": "Request the channel measurement book, tubewell eligibility, rates and turn register. Interview small farmers and tenants."
+      },
+      "options": [
+        {
+          "id": "turns-and-repair",
+          "title": {
+            "hi": "बारी की सूची और गूल की मरम्मत",
+            "en": "Publish turns and repair the channel"
+          },
+          "description": {
+            "hi": "एक चक्र की सूची सार्वजनिक करें। जहाँ रिसाव या रुकावट मिले, वहाँ की जाँच और मरम्मत पहले करें।",
+            "en": "Publish a pilot rotation for one cycle. Inspect and target verified leaks and obstructions."
+          },
+          "costNote": {
+            "hi": "कार्य की लंबाई, श्रम और सामग्री की स्थानीय दरें चाहिए।",
+            "en": "Requires measured length, labour and local material rates."
+          },
+          "fundTags": [
+            "flexible"
+          ]
+        },
+        {
+          "id": "pipe-extension",
+          "title": {
+            "hi": "पाइपलाइन विस्तार",
+            "en": "Extend the pipeline"
+          },
+          "description": {
+            "hi": "किसानों की माँग, नलकूप की क्षमता और स्वीकृत रास्ते के आधार पर विस्तार की तुलना करें।",
+            "en": "Compare an extension once demand, pump capacity and the authorized route are known."
+          },
+          "costNote": {
+            "hi": "पाइप की लंबाई, व्यास, खुदाई, वाल्व व रखरखाव की दरें चाहिए।",
+            "en": "Price pipe length and diameter, excavation, valves and maintenance."
+          },
+          "fundTags": [
+            "flexible"
+          ]
+        },
+        {
+          "id": "drip-comparison",
+          "title": {
+            "hi": "साझा ड्रिप सिंचाई",
+            "en": "Shared drip irrigation"
+          },
+          "description": {
+            "hi": "विश्वसनीय पानी के स्रोत वाले खेतों में पाँच हेक्टेयर व्यवस्था से तुलना करें।",
+            "en": "Compare a five-hectare system where farms have a reliable water source."
+          },
+          "costNote": {
+            "hi": "₹4,70,306 की नाबार्ड दर केवल तुलनात्मक संदर्भ है। स्थानीय भाव और संचालन खर्च लेना बाकी है।",
+            "en": "The ₹4,70,306 NABARD figure is a benchmark. Confirm site prices and operating cost."
+          },
+          "capitalInr": 470306,
+          "estimateKind": "benchmark"
+        }
+      ],
+      "itinerary": {
+        "hi": "इंद्रपुर में सार्वजनिक शुरुआती स्थान की पुष्टि करें। गूल के शुरू, बीच और अंतिम हिस्से को सुरक्षित रास्ते से रिकॉर्ड करें। अगला पड़ाव कृष्णा नवाड़ में सरकारी नलकूप का सार्वजनिक मार्ग है।",
+        "en": "Confirm a public starting landmark in Indrapur. Record the head, middle and tail of the channel from safe public access. Follow with the public approach to Krishna Nawad’s government tubewell."
+      },
+      "script": {
+        "hi": "यह इंद्रपुर की सिंचाई गूल है। पहले इसका बहाव ऊपर से देखें, फिर नीचे उन खेतों की ओर जहाँ पानी पहुँचने की उम्मीद है। 2021 की जनसुनवाई ने अधूरे हिस्से को दर्ज किया था। आगे हम पूरी हुई लंबाई, पानी की बारी और अंतिम खेत तक पानी पहुँचने का समय जाँचेंगे।",
+        "en": "This is the Indrapur irrigation channel. Start by looking upstream, then follow the route toward the fields expecting water. A 2021 hearing documented an unfinished section. Next we will check how much was built, the turn register and when water reaches the last fields."
+      }
+    },
+    {
+      "id": "drinking-water",
+      "tag": "water",
+      "villages": [
+        "gangapur",
+        "indrapur",
+        "kishana",
+        "haripur",
+        "bachi"
+      ],
+      "status": "documented",
+      "title": {
+        "hi": "नल कनेक्शन और नियमित पेयजल",
+        "en": "Tap connections and reliable drinking water"
+      },
+      "summary": {
+        "hi": "दिसंबर 2026 में जल जीवन मिशन के गाँववार आँकड़ों में 249 में से 236 घरों में नल कनेक्शन दर्ज थे। अब देखना है कि पानी कितने दिन, कितनी देर और किस दबाव पर आता है।",
+        "en": "Jal Jeevan Mission records showed 236 tap connections for 249 households at the December 2026 check. Verify supply days, duration and pressure in the field."
+      },
+      "evidence": [
+        {
+          "date": "2025-05-29",
+          "text": {
+            "hi": "उपाध्यक्ष दिनेश आर्य ने गंगापुर कबड़वाल और जग्गीबंगर में एक महीने में नई लाइन से आपूर्ति शुरू करने का निर्देश दिया।",
+            "en": "Deputy chair Dinesh Arya directed officials to start supply from a new line in Gangapur Kabdwal and Jaggi Bangar within one month."
+          },
+          "url": "https://www.amarujala.com/uttarakhand/nainital/repair-the-drinking-water-system-of-lalkuan-assembly-soon-haldwani-news-c-8-1-hld1027-571979-2025-05-29",
+          "label": {
+            "hi": "मई 2025 की समीक्षा",
+            "en": "May 2025 review"
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "text": {
+            "hi": "गंगापुर 68/68, इंद्रपुर 52/56, किशना 31/36, हरीपुर 37/37 और बच्ची नवाड़ 48/52 घर दर्ज थे। गंगापुर पेयजल योजना की पहचान संख्या 40030881 है।",
+            "en": "Gangapur 68/68, Indrapur 52/56, Kishana 31/36, Haripur 37/37, and Bachi 48/52 households had recorded connections. The Gangapur water-supply scheme is ID 40030881."
+          },
+          "url": "https://ejalshakti.gov.in/JJM/citizen_corner/villageinformation.aspx",
+          "label": {
+            "hi": "जल जीवन मिशन गाँववार आँकड़े",
+            "en": "Jal Jeevan Mission village data"
+          }
+        }
+      ],
+      "causes": {
+        "hi": "लाइन, दबाव, स्रोत या संचालन की समस्या हो सकती है। नल कनेक्शन और नियमित आपूर्ति के रिकॉर्ड अलग जाँचें।",
+        "en": "Line condition, pressure, source capacity or operations may be responsible. Check connection records and actual service independently."
+      },
+      "office": {
+        "hi": "योजना की ज़िम्मेदार पेयजल एजेंसी, जल संस्थान या पेयजल निगम और ग्राम जल एवं स्वच्छता समिति।",
+        "en": "The responsible water agency, Jal Sansthan or Peyjal Nigam, and the village water and sanitation committee."
+      },
+      "measure": {
+        "hi": "सात दिन का आपूर्ति रिकॉर्ड, रुकावट की अवधि और नवीनतम सरकारी जल गुणवत्ता जाँच।",
+        "en": "Seven days of service records, outage duration, and the latest official water-quality test."
+      },
+      "next": {
+        "hi": "योजना चालू करने का रिकॉर्ड माँगें और भाग लेने वाली गलियों में सात दिन जलापूर्ति दर्ज करें।",
+        "en": "Request the commissioning record and track supply for seven days in participating lanes."
+      },
+      "options": [
+        {
+          "id": "service-diary",
+          "title": {
+            "hi": "पहले आपूर्ति की जाँच",
+            "en": "Check service first"
+          },
+          "description": {
+            "hi": "पानी आने का समय और रुकावट दर्ज करें। विभाग से दबाव और गुणवत्ता की लिखित रिपोर्ट लें।",
+            "en": "Keep a service diary and request written pressure and water-quality results."
+          },
+          "costNote": {
+            "hi": "समय और आधिकारिक जाँच की स्थानीय लागत दर्ज करें।",
+            "en": "Record village time and any authorized testing costs."
+          },
+          "fundTags": [
+            "water",
+            "flexible"
+          ]
+        },
+        {
+          "id": "repair-or-extension",
+          "title": {
+            "hi": "लाइन की मरम्मत या कनेक्शन का विस्तार",
+            "en": "Repair the line or extend connections"
+          },
+          "description": {
+            "hi": "रिसाव और कम दबाव के लिए मरम्मत का दायरा तय करें। छूटे घरों की कनेक्शन ज़रूरत अलग गिनें।",
+            "en": "Scope repairs to verified faults and separately assess connections for remaining households."
+          },
+          "costNote": {
+            "hi": "मापी हुई पाइप लंबाई, कनेक्शन और मरम्मत की स्थानीय दर चाहिए।",
+            "en": "Price measured pipe length, connections and repairs locally."
+          },
+          "fundTags": [
+            "water",
+            "flexible"
+          ]
+        }
+      ],
+      "script": {
+        "hi": "कनेक्शन के रिकॉर्ड से पता चलता है कि किन घरों तक नल पहुँचा। सात दिनों के लिए देखें कि पानी कितनी बार और कितनी देर आया। यहाँ हम योजना का रिकॉर्ड, जल गुणवत्ता जाँच और मरम्मत की ज़रूरत एक साथ दिखाएँगे।",
+        "en": "Connection records show which homes have taps. Over seven days, record how often water arrives and how long it runs. Here we will pair the scheme record and water-quality test with any repairs found necessary."
+      }
+    },
+    {
+      "id": "forest-crop-damage",
+      "tag": "wildlife",
+      "villages": [
+        "gangapur",
+        "kishana",
+        "haripur"
+      ],
+      "status": "documented",
+      "title": {
+        "hi": "जंगल से सटी खेती की सुरक्षा",
+        "en": "Protect crops along the forest edge"
+      },
+      "summary": {
+        "hi": "2025 की रिपोर्ट में गंगापुर, भानदेव नवाड़ और कृष्णा नवाड़ में हाथियों से फसल नुकसान तथा सौर बाड़ की खराबी का ज़िक्र है।",
+        "en": "June 2025 reporting described elephant damage and solar fence problems in Gangapur, Bhandev Nawad and Krishna Nawad."
+      },
+      "evidence": [
+        {
+          "date": "2025-06-20",
+          "text": {
+            "hi": "स्थानीय रिपोर्ट में हाथियों से फसल हानि और क्षतिग्रस्त सौर बाड़ का उल्लेख है।",
+            "en": "Local reporting describes crop loss and damaged solar fencing."
+          },
+          "url": "https://hillmail.in/wild-elephants-destroyed-the-crops-of-farmers/",
+          "label": {
+            "hi": "हिल मेल",
+            "en": "Hill Mail"
+          }
+        },
+        {
+          "date": "2025-09-11",
+          "text": {
+            "hi": "गंगापुर डी-क्लास के स्थानीय लोगों ने मौजूदा बाड़ के नीचे उगी घास साफ़ की।",
+            "en": "Gangapur D-Class residents cleared vegetation under the existing fence."
+          },
+          "url": "https://statenewsuk.com/index.php/2025/09/11/breaking-news-gangapur-d-class-social-workers-showed-awareness-by-cleaning-solar-fencing/",
+          "label": {
+            "hi": "बाड़ की सफाई की रिपोर्ट",
+            "en": "Fence cleanup coverage"
+          }
+        },
+        {
+          "date": "2026-04-06",
+          "text": {
+            "hi": "हरिद्वार के देवपुरा क्षेत्र में 8.5 किमी की सौर बाड़ का टेंडर मूल्य ₹48.48 लाख था। यह दूसरे स्थल की तुलना है।",
+            "en": "A Haridwar tender listed ₹48.48 lakh for 8.5 km of fencing in Devpura. This is a comparison from a different site."
+          },
+          "url": "https://uktenders.gov.in/nicgep/app?component=%24DirectLink&page=FrontEndViewTender&service=direct&sp=SPafGrImafeJ0YiLUg1unsA%3D%3D",
+          "label": {
+            "hi": "देवपुरा सौर बाड़ टेंडर",
+            "en": "Devpura solar fencing tender"
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "text": {
+            "hi": "ग्राम प्रधान ने शिविर में वन्यजीव खतरा और फसल सुरक्षा के लिए बाड़ का विषय रखा।",
+            "en": "The Pradhan raised wildlife risk and crop-protection fencing at a public camp."
+          },
+          "url": "https://kumaonjansandesh.com/crowds-of-petitioners-flock-to-the-jan-jan-ki-sarkar-government-for-the-people-camp-in-haldwani-61-grievances-resolved-on-the-spot/",
+          "label": {
+            "hi": "दिसंबर जनशिविर",
+            "en": "December public camp"
+          }
+        }
+      ],
+      "causes": {
+        "hi": "बाड़ की क्षति और घास से ढके हिस्सों की खबर है। सक्रिय वन्यजीव मार्ग और बाड़ की हालत की जाँच वन विभाग करे।",
+        "en": "Damage and vegetation have been reported. The Forest Department should check active wildlife routes and the condition of fence sections."
+      },
+      "office": {
+        "hi": "संबंधित वन क्षेत्र कार्यालय, ग्राम पंचायत और फसल क्षति दावा कार्यालय।",
+        "en": "The responsible Forest Range office, Gram Panchayat and the office handling crop-loss claims."
+      },
+      "measure": {
+        "hi": "बाड़ बंद रहने के दिन, बार-बार हुई घटनाएँ और मुआवज़ा दावों पर कार्रवाई।",
+        "en": "Fence downtime, repeat incursions and action on compensation claims."
+      },
+      "next": {
+        "hi": "वन विभाग से संयुक्त निरीक्षण, रखरखाव की ज़िम्मेदारी और दावा प्रक्रिया लिखित में लें।",
+        "en": "Request a joint inspection, maintenance owner and written claims guidance."
+      },
+      "options": [
+        {
+          "id": "restore-fence",
+          "title": {
+            "hi": "मौजूदा बाड़ की मरम्मत",
+            "en": "Repair and maintain existing fencing"
+          },
+          "description": {
+            "hi": "प्रशिक्षित टीम से खराब हिस्से चिन्हित कराएँ और सुरक्षित रखरखाव की ज़िम्मेदारी तय करें।",
+            "en": "Have a trained team identify faulty sections and assign safe, scheduled maintenance."
+          },
+          "costNote": {
+            "hi": "खराब लंबाई, पुर्ज़ों और वार्षिक रखरखाव का स्थानीय अनुमान चाहिए।",
+            "en": "Price faulty length, parts and annual maintenance."
+          }
+        },
+        {
+          "id": "forest-extension-benchmark",
+          "title": {
+            "hi": "वन विभाग से बाड़ का विस्तार जँचवाएँ",
+            "en": "Compare a department-designed extension"
+          },
+          "description": {
+            "hi": "वन विभाग से मंज़ूर रास्ते और डिज़ाइन के आधार पर नई बाड़ का दायरा तय करें।",
+            "en": "Scope new fencing after the Forest Department confirms route and design."
+          },
+          "costNote": {
+            "hi": "हरिद्वार में 8.5 किमी के लिए ₹48.48 लाख का टेंडर एक अलग परियोजना का संदर्भ है।",
+            "en": "The Haridwar tender for ₹48.48 lakh over 8.5 km is a benchmark from a different project."
+          },
+          "capitalInr": 4848000,
+          "estimateKind": "benchmark"
+        }
+      ],
+      "script": {
+        "hi": "सार्वजनिक रास्ते से खेत की ओर देखें। यहाँ बाड़ और जंगल से खेत तक का रास्ता समझने की कोशिश करें। वन विभाग से मरम्मत के हिस्से, रखरखाव और फसल क्षति दावा प्रक्रिया की जानकारी लेंगे।",
+        "en": "From public access, look toward the field edge to understand the fence and route from the forest. We will ask the Forest Department about repairs, maintenance and the crop-loss claim process."
+      }
+    },
+    {
+      "id": "stray-cattle",
+      "tag": "cattle",
+      "villages": [
+        "gangapur"
+      ],
+      "status": "documented",
+      "title": {
+        "hi": "आवारा पशु और गौशाला संचालन",
+        "en": "Stray cattle and shelter operations"
+      },
+      "summary": {
+        "hi": "2024 में किसानों ने फसल नुकसान की शिकायत की। सितंबर 2025 में नगर पंचायत ने स्थानीय गौशाला में ₹55 लाख का शेड खोला। अब गाँव से पशु संग्रह की व्यवस्था की पुष्टि चाहिए।",
+        "en": "Farmers reported crop damage in 2024. The municipal council opened a ₹55 lakh shelter shed in September 2025. The availability of cattle collection in the village still needs confirmation."
+      },
+      "evidence": [
+        {
+          "date": "2024-07-14",
+          "text": {
+            "hi": "किसानों ने पशुओं के खेतों में घुसने की शिकायत दर्ज कराई।",
+            "en": "Farmers reported cattle entering fields."
+          },
+          "url": "https://kurmanchaltimes.com/when-will-farmers-get-relief-from-stray-animals/",
+          "label": {
+            "hi": "किसानों की शिकायत",
+            "en": "Farmers’ reports"
+          }
+        },
+        {
+          "date": "2025-09-10",
+          "text": {
+            "hi": "लालकुआँ नगर पंचायत के शेड का उद्घाटन सुरेंद्र सिंह लोटनी ने किया।",
+            "en": "Surendra Singh Lotni inaugurated the Lalkuan Nagar Panchayat shed."
+          },
+          "url": "https://kurmanchaltimes.com/lotni-inaugurated-the-shed-at-a-cost-of-rs-55-lakh-at-gaushala-in-gangapur-kabdwal/",
+          "label": {
+            "hi": "शेड उद्घाटन की खबर",
+            "en": "Shed opening coverage"
+          }
+        },
+        {
+          "date": "2026-11-17",
+          "text": {
+            "hi": "नगर निगम के स्वास्थ्य अधिकारी ने पत्रकार को बताया कि गौशाला में लगभग 700 पशु थे।",
+            "en": "A municipal health officer told a reporter that the shelter held around 700 cattle."
+          },
+          "url": "https://www.jagran.com/uttarakhand/nainital-haldwani-gopashtami-cow-worship-amidst-stray-cattle-crisis-40438860.html",
+          "label": {
+            "hi": "गौशाला संचालन की रिपोर्ट",
+            "en": "Shelter operations report"
+          }
+        }
+      ],
+      "causes": {
+        "hi": "पशु संग्रह में अंतराल और गेट या परिधि की खराबी संभावित कारण हैं। शिकायत, संग्रह और गौशाला प्रवेश का रिकॉर्ड मिलाएँ।",
+        "en": "Possible causes include collection gaps and faults in gates or fencing. Compare complaint, collection and shelter-intake logs."
+      },
+      "office": {
+        "hi": "हल्द्वानी नगर निगम, लालकुआँ नगर पंचायत, गौशाला संचालक और पशुपालन विभाग।",
+        "en": "Haldwani Municipal Corporation, Lalkuan Nagar Panchayat, shelter operators and Animal Husbandry."
+      },
+      "measure": {
+        "hi": "खेतों में बार-बार पशु आने की घटनाएँ, संग्रह का समय और गौशाला की उपलब्ध क्षमता।",
+        "en": "Repeat field incursions, collection response time and available shelter capacity."
+      },
+      "next": {
+        "hi": "प्रवेश रजिस्टर, स्थानीय संग्रह व्यवस्था और गेटों की निरीक्षण रिपोर्ट माँगें।",
+        "en": "Request intake logs, local collection coverage and a gate inspection."
+      },
+      "options": [
+        {
+          "id": "shelter-audit",
+          "title": {
+            "hi": "गेट और संग्रह व्यवस्था दुरुस्त करें",
+            "en": "Repair gates and improve collection"
+          },
+          "description": {
+            "hi": "संयुक्त निरीक्षण के बाद गेट, परिधि और शिकायत से संग्रह की व्यवस्था सुधारें।",
+            "en": "Use a joint inspection to prioritize gates, the perimeter and the response to collection requests."
+          },
+          "costNote": {
+            "hi": "मरम्मत, गाड़ी, कर्मचारी और पशु देखभाल का खर्च नगर निकाय से लें।",
+            "en": "Get municipal prices for repair, transport, staffing and animal care."
+          }
+        },
+        {
+          "id": "capacity-expansion",
+          "title": {
+            "hi": "अभिलेख के आधार पर क्षमता बढ़ाएँ",
+            "en": "Expand capacity if records support it"
+          },
+          "description": {
+            "hi": "नई क्षमता, चारा और संचालन की लागत की तुलना मौजूदा जगह के बेहतर उपयोग से करें।",
+            "en": "Compare new capacity, feed and staffing with better use of existing space."
+          },
+          "costNote": {
+            "hi": "₹55 लाख का शेड अलग पूरा हुआ काम है। विस्तार के लिए नया अनुमान चाहिए।",
+            "en": "The ₹55 lakh shed is a prior completed milestone. Expansion needs its own estimate."
+          }
+        }
+      ],
+      "externalVideo": {
+        "url": "https://www.youtube.com/watch?v=lmAJqGwcg6A",
+        "label": {
+          "hi": "स्थानीय रिपोर्ट का शेड उद्घाटन वीडियो",
+          "en": "Local coverage of the shed opening"
+        }
+      },
+      "script": {
+        "hi": "यह गौशाला का सार्वजनिक पहुँच मार्ग है। शेड के उद्घाटन का रिकॉर्ड मौजूद है। अगली जाँच में देखें कि शिकायत से पशु संग्रह तक कितना समय लगता है, और गौशाला कितने पशु रख सकती है।",
+        "en": "This is the public approach to the cattle shelter. The shed’s opening is documented. Next we will check the time from a complaint to collection and the capacity of the shelter."
+      }
+    },
+    {
+      "id": "land-records",
+      "tag": "land",
+      "villages": [
+        "gangapur"
+      ],
+      "status": "investigating",
+      "title": {
+        "hi": "भूमि अभिलेख और अधिकार",
+        "en": "Land records and rights"
+      },
+      "summary": {
+        "hi": "2023 में निवासियों ने लगभग 70 बीघा भूमि पर ज्ञापन दिया। 2024 में 4.268 हेक्टेयर नगर निगम को सौंपे जाने की अलग खबर आई। दोनों रिकॉर्ड किन भूखंडों पर लागू होते हैं, इसकी पुष्टि बाकी है।",
+        "en": "Residents submitted a 2023 memorandum concerning roughly 70 bighas. A separate 2024 report described a 4.268 hectare municipal handover. The parcels covered by each record still need confirmation."
+      },
+      "evidence": [
+        {
+          "date": "2023-10-24",
+          "text": {
+            "hi": "निवासियों ने भूमि की श्रेणी और हस्तांतरण का प्रश्न विधायक के सामने रखा। विधायक ने मामला प्रशासन में उठाने की बात कही।",
+            "en": "Residents raised classification and transfer with the MLA, who said he would take it up with the administration."
+          },
+          "url": "https://kurmanchaltimes.com/70-begha-land-running-in-barelaid-villagers-have-entrusted-them-with-sopa-memorandum/",
+          "label": {
+            "hi": "निवासियों का ज्ञापन",
+            "en": "Coverage of the residents’ memorandum"
+          }
+        },
+        {
+          "date": "2024-01-02",
+          "text": {
+            "hi": "एक अलग रिपोर्ट में गौशाला के लिए 4.268 हेक्टेयर नगर निगम को सौंपने की बात है।",
+            "en": "A separate report describes the municipal handover of 4.268 hectares for the shelter."
+          },
+          "url": "https://samacharshagun.com/nagar-nigam-3/",
+          "label": {
+            "hi": "नगर निगम को भूमि सौंपने की रिपोर्ट",
+            "en": "Municipal land handover coverage"
+          }
+        }
+      ],
+      "causes": {
+        "hi": "भूमि की श्रेणी, सरकारी आदेश और नक्शे को समझने में अंतर हो सकता है। पुष्टि के लिए प्रमाणित अभिलेख चाहिए।",
+        "en": "Classification, government orders and parcel mapping may account for the dispute. Obtain certified records."
+      },
+      "office": {
+        "hi": "लालकुआँ तहसील और राजस्व विभाग। हस्तांतरण पर नगर निगम से भी रिकॉर्ड लें।",
+        "en": "Lalkuan Tehsil and Revenue Department. Obtain the Municipal Corporation’s handover record."
+      },
+      "measure": {
+        "hi": "तारीख सहित प्रमाणित आदेश, सत्यापित नक्शा और शिकायत पर लिखित कार्रवाई।",
+        "en": "Dated certified orders, a verified map and a written response."
+      },
+      "next": {
+        "hi": "अधिकृत आदेश, भूमि श्रेणी और नक्शा लेकर समयरेखा तैयार करें। निजी पहचान वाली जानकारी संपादकीय समीक्षा के बाद ही प्रकाशित करें।",
+        "en": "Build a timeline from authorized orders, classification and maps. Review personal identifiers before publishing."
+      },
+      "options": [
+        {
+          "id": "records-and-route",
+          "title": {
+            "hi": "रिकॉर्ड मिलान और शिकायत का मार्ग",
+            "en": "Reconcile records and document the grievance route"
+          },
+          "description": {
+            "hi": "प्रमाणित आदेश और नक्शा जुटाने के बाद प्रभावित निवासियों के लिए सही कार्यालय और आवश्यक कागज़ बताएँ।",
+            "en": "Use certified orders and maps to identify the office and documents affected residents need."
+          },
+          "costNote": {
+            "hi": "प्रमाणित प्रतियों और किसी अधिकृत सर्वेक्षण की वास्तविक फीस दर्ज करें।",
+            "en": "Record actual fees for certified copies and any authorized survey."
+          }
+        }
+      ],
+      "script": {
+        "hi": "इस रिपोर्ट में दो समय बिंदु देखें। निवासियों का 2023 का ज्ञापन और 2024 में भूमि सौंपने की खबर। हम उन रिकॉर्ड पर ध्यान देंगे जिनसे भूखंड की पहचान, भूमि की श्रेणी और शिकायत पर कार्रवाई स्पष्ट हो।",
+        "en": "Consider the residents’ 2023 memorandum and the reported land handover in 2024. We will focus on records that establish parcel identity, classification and the response to the grievance."
+      }
+    },
+    {
+      "id": "monsoon-waterlogging",
+      "tag": "roads",
+      "villages": [
+        "gangapur"
+      ],
+      "status": "documented",
+      "title": {
+        "hi": "मानसून में जलभराव और सड़कें",
+        "en": "Monsoon waterlogging and roads"
+      },
+      "summary": {
+        "hi": "जुलाई 2024 में जमरानी नहर के उफान से गंगापुर कबड़वाल और आसपास जलभराव की खबर आई। नालियों और सड़क पार निकासी का संयुक्त निरीक्षण ज़रूरी है।",
+        "en": "July 2024 reporting linked Jamrani Canal overflow to waterlogging in and around Gangapur Kabdwal. Inspect drains and crossings with the responsible agencies."
+      },
+      "evidence": [
+        {
+          "date": "2024-07-09",
+          "text": {
+            "hi": "रिपोर्ट में देवखड़ी नाले के पानी को सिंचाई नहर में डालने के बाद नहर उफनने और गंगापुर कबड़वाल में जलभराव की बात है।",
+            "en": "The report describes overflow after Devkhari drain water entered the irrigation canal and names Gangapur Kabdwal among the affected villages."
+          },
+          "url": "https://www.amarujala.com/uttarakhand/nainital/rain-water-enters-the-house-in-haldwani-nainital-2024-07-09",
+          "label": {
+            "hi": "अमर उजाला की जलभराव रिपोर्ट",
+            "en": "Amar Ujala flood coverage"
+          }
+        },
+        {
+          "date": "2023-02-27",
+          "text": {
+            "hi": "₹47.98 लाख के संयुक्त सड़क पैकेज में गंगापुर की ओर संपर्क मार्ग शामिल था। आदेश में इस गाँव के हिस्से की राशि अलग नहीं है।",
+            "en": "The ₹47.98 lakh combined road package included the approach toward Gangapur. The sanction gives no village-specific share."
+          },
+          "url": "https://pwduk.in/dms/lists-2?catid=123&id=2916%3A102758&task=download.send#page=1",
+          "label": {
+            "hi": "लोक निर्माण विभाग का स्वीकृति आदेश",
+            "en": "Public Works Department sanction"
+          }
+        }
+      ],
+      "causes": {
+        "hi": "अतिरिक्त पानी, बंद नालियाँ और सड़क के नीचे सीमित निकासी क्षमता संभावित कारण हैं। पानी बहने के रास्ते का सर्वेक्षण करें।",
+        "en": "Possible causes include extra upstream flow, blocked drainage and limited crossing capacity. Survey actual flood paths."
+      },
+      "office": {
+        "hi": "सिंचाई विभाग, लोक निर्माण विभाग, ग्राम पंचायत और जिला आपदा प्रबंधन।",
+        "en": "Irrigation Department, Public Works Department, Gram Panchayat and district disaster management."
+      },
+      "measure": {
+        "hi": "समान बारिश के बाद जलभराव का क्षेत्र, पानी उतरने और सड़क खुलने में लगा समय।",
+        "en": "Flood extent after comparable rain, drainage time and road reopening time."
+      },
+      "next": {
+        "hi": "मानसून से पहले संयुक्त निरीक्षण में निचले स्थान, पुलिया और नाले देखें। अगली बारिश में उन्हीं जगहों का रिकॉर्ड लें।",
+        "en": "Inspect low points, culverts and drains before monsoon. Document the same locations after rainfall."
+      },
+      "options": [
+        {
+          "id": "drain-clearance",
+          "title": {
+            "hi": "मौजूदा निकासी साफ़ करें",
+            "en": "Clear existing drainage"
+          },
+          "description": {
+            "hi": "सत्यापित रुकावट हटाएँ और बारिश के बाद परिणाम मापें।",
+            "en": "Clear verified obstructions and measure the result after rain."
+          },
+          "costNote": {
+            "hi": "मापी हुई लंबाई, उपकरण, श्रम और मलबा ढुलाई की दर चाहिए।",
+            "en": "Price measured length, equipment, labour and disposal."
+          },
+          "fundTags": [
+            "flexible"
+          ]
+        },
+        {
+          "id": "drain-redesign",
+          "title": {
+            "hi": "क्षमता जाँच के बाद निकासी सुधारें",
+            "en": "Redesign drainage after a capacity check"
+          },
+          "description": {
+            "hi": "हाइड्रोलिक जाँच के आधार पर पुलिया या सड़क पार निकासी में बदलाव तय करें।",
+            "en": "Use a hydraulic check to decide whether a culvert or crossing needs redesign."
+          },
+          "costNote": {
+            "hi": "माप, स्वीकृत डिज़ाइन और मदवार सरकारी दरों से अनुमान लें।",
+            "en": "Prepare a measured estimate from approved design and applicable schedules of rates."
+          }
+        }
+      ],
+      "script": {
+        "hi": "यहाँ सड़क से पानी निकलने का रास्ता देखें। निचली जगह, पुलिया और आगे जाने वाली नाली को एक ही क्रम में दर्ज करें। अगली भारी बारिश के बाद इसी जगह लौटकर पानी फैलने और उतरने का समय तुलना करें।",
+        "en": "Look at the drainage path from the road. Record the low point, crossing and downstream outlet in sequence. Return after heavy rain to compare flood extent and time to drain."
+      }
+    }
+  ],
+  "commitments": [
+    {
+      "id": "2026-panchayat-requests",
+      "person": "Lalit Mohan Sanwal",
+      "role": {
+        "hi": "ग्राम प्रधान, गंगापुर कबड़वाल",
+        "en": "Gram Pradhan, Gangapur Kabdwal"
+      },
+      "date": "2026-12-03",
+      "title": {
+        "hi": "गूलों और फसल सुरक्षा की माँग",
+        "en": "Requests for irrigation channels and crop protection"
+      },
+      "summary": {
+        "hi": "ग्राम प्रधान ने हल्द्वानी जनशिविर में गूलों, सिंचाई लाइन और फसल सुरक्षा पर कार्रवाई माँगी। अब कामवार स्वीकृति और कार्यान्वयन का रिकॉर्ड चाहिए।",
+        "en": "At a Haldwani public camp, the Pradhan requested work on channels, irrigation pipelines and crop protection. The next evidence is a work-specific sanction and delivery record."
+      },
+      "stage": "requested",
+      "url": "https://kumaonjansandesh.com/crowds-of-petitioners-flock-to-the-jan-jan-ki-sarkar-government-for-the-people-camp-in-haldwani-61-grievances-resolved-on-the-spot/"
+    },
+    {
+      "id": "2025-shelter-opening",
+      "person": "Surendra Singh Lotni",
+      "role": {
+        "hi": "अध्यक्ष, लालकुआँ नगर पंचायत",
+        "en": "Chair, Lalkuan Nagar Panchayat"
+      },
+      "date": "2025-09-10",
+      "title": {
+        "hi": "गौशाला शेड का उद्घाटन",
+        "en": "Cattle shelter shed opened"
+      },
+      "summary": {
+        "hi": "गंगापुर कबड़वाल में ₹55 लाख लागत की खबर वाले शेड का उद्घाटन हुआ। स्थानीय संग्रह सेवा और संचालन का आकलन अलग चलेगा।",
+        "en": "The shed in Gangapur Kabdwal opened at a reported cost of ₹55 lakh. Local collection service and shelter operations are tracked separately."
+      },
+      "stage": "opened",
+      "url": "https://kurmanchaltimes.com/lotni-inaugurated-the-shed-at-a-cost-of-rs-55-lakh-at-gaushala-in-gangapur-kabdwal/"
+    },
+    {
+      "id": "2025-water-direction",
+      "person": "Dinesh Arya",
+      "role": {
+        "hi": "उपाध्यक्ष, राज्य पेयजल निगरानी परिषद",
+        "en": "Deputy chair, state drinking-water monitoring council"
+      },
+      "date": "2025-05-29",
+      "title": {
+        "hi": "एक माह में पेयजल आपूर्ति का निर्देश",
+        "en": "One-month drinking-water direction"
+      },
+      "summary": {
+        "hi": "गंगापुर कबड़वाल और जग्गीबंगर के लिए नई लाइन से आपूर्ति शुरू करने का निर्देश दिया गया। लिखित चालू होने की तारीख और सेवा की नियमितता की पुष्टि बाकी है।",
+        "en": "Officials were directed to start new-line supply in Gangapur Kabdwal and Jaggi Bangar. Written commissioning and regular service still need confirmation."
+      },
+      "stage": "pledged",
+      "url": "https://www.amarujala.com/uttarakhand/nainital/repair-the-drinking-water-system-of-lalkuan-assembly-soon-haldwani-news-c-8-1-hld1027-571979-2025-05-29"
+    },
+    {
+      "id": "2024-hospital-staffing",
+      "person": "Uttarakhand High Court",
+      "role": {
+        "hi": "हल्दूचौड़ स्वास्थ्य केंद्र संबंधी जनहित याचिका",
+        "en": "Public interest case on Halduchaur health centre"
+      },
+      "date": "2024-08-28",
+      "title": {
+        "hi": "स्वास्थ्य केंद्र में कर्मचारियों पर जवाब माँगा गया",
+        "en": "Response sought on health centre staffing"
+      },
+      "summary": {
+        "hi": "अदालत ने जनहित याचिका पर राज्य सरकार से जवाब माँगा। इस पड़ाव से केंद्र के अलग-अलग विभागों की वर्तमान सेवा की पुष्टि बाकी है।",
+        "en": "The court sought a state response to a public interest petition. Current staffing and each service still need independent verification."
+      },
+      "stage": "monitoring",
+      "url": "https://timesofindia.indiatimes.com/city/dehradun/uttarakhand-high-court-seeks-government-response-on-staff-shortage-at-haldwani-hospital/articleshow/112849550.cms"
+    },
+    {
+      "id": "2024-mp-result",
+      "person": "Ajay Bhatt",
+      "role": {
+        "hi": "सांसद, नैनीताल–ऊधम सिंह नगर",
+        "en": "MP, Nainital–Udham Singh Nagar"
+      },
+      "date": "2024-06",
+      "title": {
+        "hi": "लोकसभा निर्वाचन का आधिकारिक रिकॉर्ड",
+        "en": "Official Lok Sabha election record"
+      },
+      "summary": {
+        "hi": "निर्वाचन आयोग ने नैनीताल–ऊधम सिंह नगर से अजय भट्ट को निर्वाचित दर्ज किया। इस प्रविष्टि में किसी गाँव के काम का दावा शामिल नहीं है।",
+        "en": "The Election Commission lists Ajay Bhatt as elected from Nainital–Udham Singh Nagar. This entry establishes who represents the area."
+      },
+      "stage": "reported",
+      "url": "https://www.eci.gov.in/eci-backend/public/all_files/GE-2024-statistical-report/4-List-Of-Successful-Candidate.pdf#page=26"
+    },
+    {
+      "id": "2024-community-health-centre",
+      "person": "Dr. Mohan Singh Bisht",
+      "role": {
+        "hi": "विधायक, लालकुआँ",
+        "en": "MLA, Lalkuan"
+      },
+      "date": "2024-02-25",
+      "title": {
+        "hi": "हल्दूचौड़ सामुदायिक स्वास्थ्य केंद्र खोला गया",
+        "en": "Halduchaur Community Health Centre opened"
+      },
+      "summary": {
+        "hi": "विधायक और पूर्व मंत्री हरिश्चंद्र दुर्गापाल के साथ केंद्र का उद्घाटन हुआ। बाद की कर्मचारी संबंधी कार्यवाही भी दर्ज है।",
+        "en": "The MLA opened the centre with former minister Harish Chandra Durgapal. Subsequent staffing action has its own record."
+      },
+      "stage": "opened",
+      "url": "https://kurmanchaltimes.com/mla-dr-mohan-bisht-and-former-minister-harishchandra-durg-pal-chief-medical-officer-joins-combined-covid-19-community-health-center/"
+    },
+    {
+      "id": "2023-land-assurance",
+      "person": "Dr. Mohan Singh Bisht",
+      "role": {
+        "hi": "विधायक, लालकुआँ",
+        "en": "MLA, Lalkuan"
+      },
+      "date": "2023-10-24",
+      "title": {
+        "hi": "भूमि ज्ञापन प्रशासन के सामने रखने का आश्वासन",
+        "en": "Assurance to raise a land memorandum"
+      },
+      "summary": {
+        "hi": "गंगापुर कबड़वाल के निवासियों ने भूमि की श्रेणी और हस्तांतरण पर ज्ञापन सौंपा। प्रशासन के लिखित निर्णय की पुष्टि बाकी है।",
+        "en": "Gangapur Kabdwal residents submitted a memorandum about land classification and transfer. A written administrative decision is still needed."
+      },
+      "stage": "pledged",
+      "url": "https://kurmanchaltimes.com/70-begha-land-running-in-barelaid-villagers-have-entrusted-them-with-sopa-memorandum/"
+    },
+    {
+      "id": "2021-irrigation-hearing",
+      "person": "Lalit Mohan Sanwal",
+      "role": {
+        "hi": "ग्राम प्रधान, गंगापुर कबड़वाल",
+        "en": "Gram Pradhan, Gangapur Kabdwal"
+      },
+      "date": "2021-11-03",
+      "title": {
+        "hi": "इंद्रपुर की अधूरी गूल का मामला उठाया",
+        "en": "Unfinished Indrapur channel raised at district hearing"
+      },
+      "summary": {
+        "hi": "ग्राम प्रधान ने पहले स्वीकृत 700 मीटर गूल के शेष हिस्से को पूरा करने की माँग की। जिलाधिकारी ने लघु सिंचाई से कार्रवाई और जानकारी देने को कहा।",
+        "en": "The Pradhan sought completion of the remaining section of the previously approved 700 m channel. The district magistrate asked Minor Irrigation to act and report back."
+      },
+      "stage": "requested",
+      "url": "https://kurmanchaltimes.com/the-problem-was-heard-by-the-dm-on-these-issues-of-the-people/"
+    },
+    {
+      "id": "2017-solar-pump",
+      "person": "Nawin Chandra Dumka",
+      "role": {
+        "hi": "कार्य के समय विधायक, लालकुआँ",
+        "en": "Then MLA, Lalkuan"
+      },
+      "date": "2017",
+      "title": {
+        "hi": "हल्दूचौड़ में हैंडपंप को सौर पंप में बदला",
+        "en": "Halduchaur handpump converted to solar"
+      },
+      "summary": {
+        "hi": "स्थानीय रिपोर्ट ने सौर पंप और पशु हौज की व्यवस्था का श्रेय नवीन चंद्र दुम्का को दिया। 2024 की खबर में पंप बंद बताया गया।",
+        "en": "Local reporting credits Dumka with the solar conversion and trough. The 2024 report describes a pump that had stopped supplying water."
+      },
+      "stage": "delivered",
+      "url": "https://kurmanchaltimes.com/from-the-legislator-to-the-office-the-solar-water-pumps-made-show-pace-over-the-last-long-period-the-need-to-be-fixed-by-the-region/"
+    },
+    {
+      "id": "2014-health-foundation",
+      "person": "Harish Chandra Durgapal",
+      "role": {
+        "hi": "कार्य के समय स्थानीय विधायक और राज्य मंत्री",
+        "en": "Then local MLA and state minister"
+      },
+      "date": "2014",
+      "title": {
+        "hi": "हल्दूचौड़ स्वास्थ्य केंद्र की शुरुआत",
+        "en": "Halduchaur health centre initiated"
+      },
+      "summary": {
+        "hi": "स्थानीय रिपोर्ट ने केंद्र के शिलान्यास में हरिश्चंद्र दुर्गापाल की भूमिका दर्ज की। 2024 का उद्घाटन एक अलग पड़ाव है।",
+        "en": "Local coverage credits Durgapal with the centre’s foundation. The 2024 opening is tracked as a separate milestone."
+      },
+      "stage": "reported",
+      "url": "https://kurmanchaltimes.com/the-community-health-centre-of-haldupud-anxiously-grew-up-in-the-awaited-dedication-of-the-public/"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "fence-cleanup",
+      "date": "2025-09-11",
+      "title": {
+        "hi": "गंगापुर डी-क्लास की सौर बाड़ की सफाई",
+        "en": "Gangapur D-Class solar fence cleanup"
+      },
+      "summary": {
+        "hi": "स्थानीय लोगों ने बाड़ के नीचे उगी घास हटाई। प्रतिभागियों के नाम खबर में दर्ज हैं। वन्यजीव घटनाओं पर असर की जाँच अभी बाकी है।",
+        "en": "Residents cleared vegetation under existing fencing. The local report named the following participants. The effect on wildlife incidents remains unverified."
+      },
+      "actors": [
+        "Shekhar Joshi",
+        "Lalit Joshi",
+        "Girish Bisht",
+        "Ganesh Bisht",
+        "Vaibhav Kabdwal",
+        "Harish Singh",
+        "Tej Singh Mehra",
+        "Hem Kapil",
+        "Shankar Mehta",
+        "Mukesh Kabdwal",
+        "Dipankar Kabdwal",
+        "Neeraj Kabdwal"
+      ],
+      "url": "https://statenewsuk.com/index.php/2025/09/11/breaking-news-gangapur-d-class-social-workers-showed-awareness-by-cleaning-solar-fencing/"
+    },
+    {
+      "id": "eye-camp",
+      "date": "2025-03-09",
+      "title": {
+        "hi": "प्राथमिक विद्यालय में निःशुल्क नेत्र शिविर",
+        "en": "Free eye camp at the primary school"
+      },
+      "summary": {
+        "hi": "स्थानीय रिपोर्ट के अनुसार 70 से अधिक लोगों की नेत्र जाँच हुई और 10 लोगों को मोतियाबिंद के निःशुल्क ऑपरेशन के लिए चुना गया। आगे का उपचार अलग जाँचा जाएगा।",
+        "en": "Local coverage recorded more than 70 eye checks and 10 selections for free cataract surgery. Follow-through on treatment is tracked separately."
+      },
+      "actors": [
+        "Mohit Bametha",
+        "Madhavi Foundation",
+        "Prabhu Netralaya"
+      ],
+      "url": "https://uttarakhandkhabarnama.com/dozens-of-villagers-of-gangapur-kabadwal-panchayat-took-advantage-of-free-eye-medical-camp/"
+    },
+    {
+      "id": "health-centre-petition",
+      "date": "2024-08-28",
+      "title": {
+        "hi": "स्वास्थ्य केंद्र की सेवाओं पर जनहित याचिका",
+        "en": "Public interest filing on health centre services"
+      },
+      "summary": {
+        "hi": "हल्दूचौड़ सामुदायिक स्वास्थ्य केंद्र में कर्मचारियों और सुविधाओं को लेकर याचिका दाखिल की गई। उच्च न्यायालय ने राज्य से जवाब माँगा।",
+        "en": "The petition raised staffing and service gaps at Halduchaur Community Health Centre. The High Court sought a response from the state."
+      },
+      "actors": [
+        "Govind Ballabh Bhatt",
+        "Hemant Gauniya"
+      ],
+      "url": "https://timesofindia.indiatimes.com/city/dehradun/uttarakhand-high-court-seeks-government-response-on-staff-shortage-at-haldwani-hospital/articleshow/112849550.cms"
+    }
+  ],
+  "works": [
+    {
+      "id": "indrapur-channel-remaining",
+      "issueIds": [
+        "irrigation-access"
+      ],
+      "title": {
+        "hi": "इंद्रपुर गूल का बचा हिस्सा",
+        "en": "Remaining section of Indrapur irrigation channel"
+      },
+      "owner": {
+        "hi": "लघु सिंचाई विभाग",
+        "en": "Minor Irrigation Department"
+      },
+      "fy": "2021–22",
+      "stage": "requested",
+      "url": "https://kurmanchaltimes.com/the-problem-was-heard-by-the-dm-on-these-issues-of-the-people/"
+    },
+    {
+      "id": "gangapur-approach-road-package",
+      "issueIds": [
+        "monsoon-waterlogging"
+      ],
+      "title": {
+        "hi": "गंगापुर संपर्क मार्ग वाला संयुक्त सड़क पैकेज",
+        "en": "Combined road package including the Gangapur approach"
+      },
+      "owner": {
+        "hi": "उत्तराखंड लोक निर्माण विभाग",
+        "en": "Uttarakhand Public Works Department"
+      },
+      "fy": "2022–23",
+      "stage": "approved",
+      "url": "https://pwduk.in/dms/lists-2?catid=123&id=2916%3A102758&task=download.send#page=1",
+      "sanctionInr": 4798000
+    },
+    {
+      "id": "gaushala-tubewell-tender",
+      "issueIds": [
+        "stray-cattle"
+      ],
+      "title": {
+        "hi": "गौशाला स्थल पर नलकूप की निविदा",
+        "en": "Tubewell tender at the cattle shelter site"
+      },
+      "owner": {
+        "hi": "सिंचाई विभाग, हल्द्वानी",
+        "en": "Irrigation Department, Haldwani"
+      },
+      "fy": "2024–25",
+      "stage": "tendered",
+      "url": "https://uktenders.gov.in/nicgep/app?component=%24DirectLink&page=FrontEndLatestActiveTenders&service=direct&sp=S%2FG2xbV7mM21Vwo%2FXlAaAAQ%3D%3D"
+    },
+    {
+      "id": "lalkuan-municipal-shed",
+      "issueIds": [
+        "stray-cattle"
+      ],
+      "title": {
+        "hi": "नगर पंचायत का गौशाला शेड",
+        "en": "Municipal cattle shelter shed"
+      },
+      "owner": {
+        "hi": "नगर पंचायत लालकुआँ",
+        "en": "Lalkuan Nagar Panchayat"
+      },
+      "fy": "2025–26",
+      "stage": "opened",
+      "url": "https://kurmanchaltimes.com/lotni-inaugurated-the-shed-at-a-cost-of-rs-55-lakh-at-gaushala-in-gangapur-kabdwal/",
+      "reportedCostInr": 5500000
+    }
+  ]
+}

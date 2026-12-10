@@ -1,0 +1,140 @@
+{
+  "years": [
+    {
+      "id": "2021-2022",
+      "label": "2021–22",
+      "openingInr": 553823,
+      "receiptsInr": 441000,
+      "receiptCancellationInr": 0,
+      "openingCancellationInr": 0,
+      "paymentsInr": 451850,
+      "paymentCancellationInr": 0,
+      "partial": false,
+      "reportDate": "2024-10-23",
+      "url": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2021-2022/5&name=23772.html"
+    },
+    {
+      "id": "2022-2023",
+      "label": "2022–23",
+      "openingInr": 542973,
+      "receiptsInr": 639846,
+      "receiptCancellationInr": 0,
+      "openingCancellationInr": 0,
+      "paymentsInr": 417027,
+      "paymentCancellationInr": 0,
+      "partial": false,
+      "reportDate": "2024-10-23",
+      "url": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2022-2023/5&name=23772.html"
+    },
+    {
+      "id": "2023-2024",
+      "label": "2023–24",
+      "openingInr": 765792,
+      "receiptsInr": 0,
+      "receiptCancellationInr": 0,
+      "openingCancellationInr": 0,
+      "paymentsInr": 312973,
+      "paymentCancellationInr": 0,
+      "partial": false,
+      "reportDate": "2025-02-06",
+      "url": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2023-2024/5&name=23772.html"
+    },
+    {
+      "id": "2024-2025",
+      "label": "2024–25",
+      "openingInr": 452819,
+      "receiptsInr": 674000,
+      "receiptCancellationInr": 0,
+      "openingCancellationInr": 0,
+      "paymentsInr": 701635,
+      "paymentCancellationInr": 73000,
+      "partial": false,
+      "reportDate": "2026-12-08",
+      "url": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2024-2025/5&name=23772.html"
+    },
+    {
+      "id": "2025-2026",
+      "label": "2025–26",
+      "openingInr": 498184,
+      "receiptsInr": 1219000,
+      "receiptCancellationInr": 0,
+      "openingCancellationInr": 7814,
+      "paymentsInr": 526893,
+      "paymentCancellationInr": 7000,
+      "partial": false,
+      "reportDate": "2026-12-08",
+      "url": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2025-2026/5&name=23772.html"
+    },
+    {
+      "id": "2026-2027",
+      "label": "2026–27",
+      "openingInr": 1189477,
+      "receiptsInr": 744000,
+      "receiptCancellationInr": 0,
+      "openingCancellationInr": 0,
+      "paymentsInr": 1170530,
+      "paymentCancellationInr": 0,
+      "partial": true,
+      "reportDate": "2026-12-08",
+      "latestActivity": "2026-07",
+      "url": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2026-2027/5&name=23772.html"
+    }
+  ],
+  "grantYears": [
+    {
+      "yearId": "2021-2022",
+      "asOf": "2026-12-10",
+      "url": "https://egramswaraj.gov.in/RecExpReportNew.do?finYear=2021-2022&scheme_uid=3287",
+      "untied": { "openingInr": 288000, "receiptsInr": 169000, "paymentsInr": 141234 },
+      "tied": { "openingInr": 144000, "receiptsInr": 272000, "paymentsInr": 202967 }
+    },
+    {
+      "yearId": "2022-2023",
+      "asOf": "2026-12-10",
+      "url": "https://egramswaraj.gov.in/RecExpReportNew.do?finYear=2022-2023&scheme_uid=3287",
+      "untied": { "openingInr": 315766, "receiptsInr": 200000, "paymentsInr": 147964 },
+      "tied": { "openingInr": 213033, "receiptsInr": 127000, "paymentsInr": 188190 }
+    },
+    {
+      "yearId": "2023-2024",
+      "asOf": "2026-12-10",
+      "url": "https://egramswaraj.gov.in/RecExpReportNew.do?finYear=2023-2024&scheme_uid=3287",
+      "untied": { "openingInr": 367802, "receiptsInr": 0, "paymentsInr": 53573 },
+      "tied": { "openingInr": 151843, "receiptsInr": 0, "paymentsInr": 36500 }
+    },
+    {
+      "yearId": "2024-2025",
+      "asOf": "2026-12-10",
+      "url": "https://egramswaraj.gov.in/RecExpReportNew.do?finYear=2024-2025&scheme_uid=3287",
+      "untied": { "openingInr": 314229, "receiptsInr": 170000, "paymentsInr": 173042 },
+      "tied": { "openingInr": 115343, "receiptsInr": 128000, "paymentsInr": 158082 }
+    },
+    {
+      "yearId": "2025-2026",
+      "asOf": "2026-12-10",
+      "url": "https://egramswaraj.gov.in/RecExpReportNew.do?finYear=2025-2026&scheme_uid=3287",
+      "untied": { "openingInr": 311187, "receiptsInr": 355000, "paymentsInr": 135224 },
+      "tied": { "openingInr": 85261, "receiptsInr": 398000, "paymentsInr": 203701 }
+    },
+    {
+      "yearId": "2026-2027",
+      "asOf": "2026-12-10",
+      "url": "https://egramswaraj.gov.in/RecExpReportNew.do?finYear=2026-2027&scheme_uid=3287",
+      "untied": { "openingInr": 530963, "receiptsInr": 0, "paymentsInr": 135000 },
+      "tied": { "openingInr": 279560, "receiptsInr": 0, "paymentsInr": 134295 }
+    }
+  ],
+  "fundPools": [],
+  "term": {
+    "firstFinancialYear": "2025-2026",
+    "endFinancialYear": "2030-2031",
+    "officialStartDate": null
+  },
+  "sources": {
+    "act": "https://cdnbbsr.s3waas.gov.in/s3bc7f621451b4f5df308a8e098112185d/uploads/2026/01/20260116192388233.pdf",
+    "fc16": "https://doe.gov.in/files/policie_guideline_documents/16thGuidelinesforRLBs26-31.pdf",
+    "portal": "https://panchayat.gov.in/e-gramswaraj/",
+    "audit": "https://auditonline.gov.in/",
+    "blockSummary": "https://egramswaraj.gov.in/FileRedirect.jsp?FD=ExpenditureReport2025-2026/5/51&name=977.html"
+  }
+}
