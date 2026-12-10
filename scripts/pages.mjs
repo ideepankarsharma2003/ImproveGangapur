@@ -1,6 +1,7 @@
 import { posix } from 'node:path';
 import { annualTotals, historicalTotals, poolAvailable } from '../assets/budget.mjs';
 import { currency, escape as e, formatDate, photoCredit, pick, stages, statuses, tags, word } from './ui.mjs';
+import { roadReview } from './road-review.mjs';
 
 const BOUNDARIES = 'https://grammanchitra.gov.in/';
 const DIRECTORY = 'https://www.voiceofvillage.com/panchayat/23772';
@@ -11,6 +12,7 @@ const ROUTE_ASSET = 'assets/';
 const mainNav = [
   ['villages', 'villages'],
   ['issues', 'issues'],
+  ['report', 'report'],
   ['budget', 'budget'],
   ['commitments', 'commitments'],
   ['community', 'community'],
@@ -120,7 +122,7 @@ export function layout(ctx, page) {
   <footer class="site-footer"><div class="container footer-inner">
     <div><a class="footer-brand" href="${url('')}">${e(t('brand'))} <span>· ${e(t('brandSub'))}</span></a><p>${e(t('footerTagline'))}</p></div>
     <nav aria-label="${e(ctx.l(['अधिक जानकारी', 'More information']))}">
-      <a href="${url('tours')}">${e(t('tours'))}</a><a href="${url('worksheet')}">${e(t('worksheet'))}</a><a href="${url('about')}">${e(t('about'))}</a>
+      <a href="${url('report')}">${e(t('report'))}</a><a href="${url('tours')}">${e(t('tours'))}</a><a href="${url('worksheet')}">${e(t('worksheet'))}</a><a href="${url('about')}">${e(t('about'))}</a>
     </nav>
   </div></footer>
 </body>
@@ -171,7 +173,7 @@ export function home(ctx) {
     <div class="hero-content"><p class="hero-eyebrow">${icon('map')} ${e(t('localArea'))}</p>
       <h1 class="hero-title"><span>${e(t('homeTitleA'))}</span><span>${e(t('homeTitleB'))}</span></h1>
       <p class="hero-lead">${e(t('homeIntro'))}</p>
-      <div class="hero-actions">${action(url('issues'), t('explore'), 'primary')}${action(url('budget'), t('viewBudget'), 'secondary')}</div>
+      <div class="hero-actions">${action(url('report'), t('report'), 'primary')}${action(url('issues'), t('explore'), 'secondary')}</div>
     </div><p class="hero-photo-credit">${e(t('photo'))}</p>
   </div></section>`;
   const overview = `<section class="container section home-overview">
@@ -231,6 +233,7 @@ export function issuesPage(ctx) {
   return { title: t('issues'), description: t('issueLead'), body: `<div class="container">
     ${heading(ctx, t('issues'), { description: t('issueLead') })}
     <section class="section">
+      <div class="table-actions">${action(ctx.url('report'), t('report'), 'primary')}</div>
       <form class="filter-bar" data-issue-filter hidden>
         <label class="filter-field filter-search">${e(t('search'))}<input type="search" name="q" placeholder="${e(t('searchPlaceholder'))}"></label>
         <label class="filter-field">${e(t('village'))}<select name="village">${choices([['', t('allVillages')], ...model.content.villages.map((village) => [village.id, l(village.name)])])}</select></label>
@@ -282,7 +285,7 @@ function media(ctx, issue) {
   const { l, t, lang } = ctx;
   const video = issue.video;
   const title = l(issue.title);
-  return `<article class="video-card" data-video><div class="video-mark" aria-hidden="true">360°</div>
+  return `<article class="video-card" data-video>${video ? '<div class="video-mark" aria-hidden="true">360°</div>' : ''}
     <div class="video-copy"><h3>${e(title)}</h3>
     ${video ? `<div data-player><button class="button button-primary" type="button" data-video-button="${e(video.id)}" data-video-title="${e(title)}" data-video-lang="${lang}">${e(t('loadVideo'))}</button></div>
       <p>${external('https://www.youtube.com/watch?v=' + video.id, t('youtube'))}</p>
@@ -295,6 +298,9 @@ function media(ctx, issue) {
 export function issuePage(ctx, issue) {
   const { t, l, date, url, model } = ctx;
   const title = l(issue.title);
+  const reportFilters = new URLSearchParams({ issue: issue.id, topic: issue.tag });
+  if (issue.villages.length === 1) reportFilters.set('village', issue.villages[0]);
+  const reportUrl = url('report') + '?' + reportFilters;
   const works = model.content.works.filter((work) => work.issueIds.includes(issue.id));
   const leastCost = issue.options.filter((option) => option.meetsMeasure === true && option.estimateKind === 'local' && firstYearCost(option) !== null)
     .sort((a, b) => firstYearCost(a) - firstYearCost(b))[0];
@@ -316,12 +322,17 @@ export function issuePage(ctx, issue) {
         <div class="info-panel"><h2>${e(t('caseScope'))}</h2>
         <p>${issue.villages.length ? issue.villages.map((id) => `<a href="${url('villages/' + id)}">${e(l(model.villageById.get(id).name))}</a>`).join(' · ') : e(t('caseAll'))}</p>
         ${action(url('budget'), t('viewBudget'), 'outline')}</div>
+        <div class="info-panel"><h2>${e(l(['इस मुद्दे का नया अवलोकन है?', 'Seen something new about this issue?']))}</h2>
+        <p>${e(l(['जगह, तारीख और अपना अवलोकन भेजें। फ़ोन की क्लिप या फ़ोटो का लिंक जोड़ सकते हैं।', 'Send the place, date, and what you saw. You can include a phone clip or photo link.']))}</p>
+        ${action(reportUrl, l(['इस मुद्दे में जानकारी जोड़ें', 'Add a report to this issue']), 'primary')}</div>
       </aside>
     </div>
+    ${roadReview(ctx, issue.roadComparison)}
     <section class="section">${sectionHead(t('caseFunds'))}${workTable(ctx, works, { compact: true })}
     ${works.length && works.every((work) => work.paidInr == null) ? `<p class="meta">${e(l(['इन कामों का वास्तविक भुगतान सत्यापित होना बाकी है।', 'Actual payments on these works still need verification.']))}</p>` : ''}</section>
-    ${issue.itinerary ? `<section class="section">${sectionHead(t('caseRoute'))}<p class="text-measure">${e(l(issue.itinerary))}</p>
-    ${issue.script ? `<details class="script-notes"><summary>${e(l(['वीडियो की स्क्रिप्ट', 'Video script']))}</summary><p>${e(l(issue.script))}</p></details>` : ''}
+    ${issue.itinerary || issue.externalVideo || issue.video ? `<section class="section">${sectionHead(t('caseRoute'))}
+    ${issue.itinerary ? `<p class="text-measure">${e(l(issue.itinerary))}</p>` : ''}
+    ${issue.script ? `<details class="script-notes"><summary>${e(l(['निजी वीडियो के लिए स्क्रिप्ट', 'Script for a personal follow-up']))}</summary><p>${e(l(issue.script))}</p></details>` : ''}
     ${media(ctx, issue)}</section>` : ''}
     </div>` };
 }
@@ -559,11 +570,12 @@ export function communityPage(ctx) {
 
 export function toursPage(ctx) {
   const { t, l, url, model } = ctx;
-  const description = l(['सार्वजनिक रास्तों से दर्ज दृश्य, उनके साथ प्रमाण, तारीख और मुद्दे का लिंक। पहली रिकॉर्डिंग इंद्रपुर से प्रस्तावित है।', 'Public-access field recordings connected to dates, evidence, and issue pages. The first planned visit starts in Indrapur.']);
+  const description = l(['निवासी किसी भी फ़ोन से शुरुआत कर सकते हैं। जाँच के लिए उपयोगी होने पर परियोजना संचालक अपने DJI Osmo 360 से नागरिक के तौर पर आगे का वीडियो बना सकते हैं।', 'Residents can start with any phone. When a closer look helps, the project lead can record a personal follow-up with their DJI Osmo 360.']);
   const issues = model.content.issues.filter((issue) => issue.itinerary || issue.video);
   return { title: t('tours'), description, body: `<div class="container">
     ${heading(ctx, t('tours'), { description })}
     <section class="section">
+      <div class="table-actions">${action(url('report'), t('report'), 'primary')}</div>
       <div class="gallery">${issues.map((issue) => `<div>${media(ctx, issue)}
       ${issue.itinerary ? `<p>${e(l(issue.itinerary))}</p>` : ''}<p><a href="${url('issues/' + issue.id)}">${e(t('readIssue'))}</a></p></div>`).join('')}</div>
     </section></div>` };
@@ -591,7 +603,7 @@ export function worksheetPage(ctx) {
 }
 
 export function aboutPage(ctx) {
-  const { t, l, model } = ctx;
+  const { t, l, model, url } = ctx;
   const description = l(['इस परियोजना के स्रोत, संपादन और सुधार का तरीका।', 'How this project sources records and handles corrections.']);
   return { title: t('about'), description, body: `<div class="container">
     ${heading(ctx, t('about'), { description })}
@@ -600,8 +612,10 @@ export function aboutPage(ctx) {
       <section><h2>${e(l(['खुले सार्वजनिक रिकॉर्ड', 'Public evidence']))}</h2><p>${e(t('dataDisclaimer'))}</p>
         <p>${e(l(['संपादक प्रत्येक मुद्दे पर रिकॉर्ड की तारीख, प्रकाशक, काम की स्थिति और जाँच की ज़रूरत लिखता है। किसी काम के भुगतान और उसकी चलती सेवा की पुष्टि अलग प्रमाण से होती है।', 'Each issue records dates, sources, status, and checks still needed. Payments and working services require their own evidence.']))}</p></section>
       <section><h2>${e(l(['सुधार और निजी सुझाव', 'Corrections and private tips']))}</h2>
+        <p>${e(l(['तारीख, जगह, अपना अवलोकन और कोई स्रोत समीक्षा के लिए भेजें।', 'Send the date, place, your observation, and any source for review.']))}</p>
+        <p><a href="${url('report')}">${e(t('report'))}</a> · <a href="${url('review')}">${e(t('review'))}</a></p>
         ${model.contactEmail ? `<p>${e(l(['मुद्दे का लिंक, जगह, तारीख और संबंधित रिकॉर्ड भेजें।', 'Include the issue link, place, date, and relevant record.']))} ${external('mailto:' + model.contactEmail, model.contactEmail)}</p>` :
-        `<p>${e(l(['परियोजना का निजी ईमेल अभी उपलब्ध नहीं है। मैदानी बातचीत में मुद्दे का लिंक, तारीख और सार्वजनिक दस्तावेज़ साझा किए जा सकते हैं।', 'The project inbox is pending. For field conversations, bring the issue link, date, and any public record that supports the correction.']))}</p>`}</section>
+        ''}</section>
       <section><h2>${e(l(['तस्वीर का श्रेय', 'Photograph credit']))}</h2><p>
       ${external(photoCredit.source, 'Kathghariya, Haldwani')} · ${e(photoCredit.author)} · ${external(photoCredit.license, 'CC BY-SA 4.0')}.
       ${e(l(['तस्वीर का आकार वेब के लिए बदला गया है।', 'The image was resized for the site.']))}</p></section>

@@ -1,4 +1,14 @@
 {
   "siteUrl": "https://ideepankarsharma2003.github.io/ImproveGangapur/",
-  "contactEmail": null
+  "contactEmail": null,
+  "reportIntake": {
+    "response": "https://docs.google.com/forms/d/e/1FAIpQLSc9KGvraUYj4k9t0yHhJrG792etzNiK4g9tBjtdv0HnkczvYw/viewform",
+    "post": "https://docs.google.com/forms/d/e/1FAIpQLSc9KGvraUYj4k9t0yHhJrG792etzNiK4g9tBjtdv0HnkczvYw/formResponse",
+    "entry": "entry.610661178",
+    "upload": {
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSebA5r8zLyVRL5hTCry2GBxnFIDECcNB-tPD7YrhC9Msp9PkQ/viewform",
+      "maxMegabytes": 10
+    },
+    "communityUrl": null
+  }
 }

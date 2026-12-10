@@ -787,6 +787,32 @@ html:not(.js) .js-only { display: none; }
 .rank { color: var(--muted); font-variant-numeric: tabular-nums; }
 .leaderboard li > span:nth-child(2) { flex: 1; }
 
+.resident-intake, .resident-upload, .resident-guide, .resident-review { display: grid; gap: .75rem; }
+.resident-intake p, .resident-guide p, .resident-review p { margin-top: 0; }
+.resident-fields { gap: .75rem; }
+.resident-form textarea { width: 100%; min-height: 5rem; resize: vertical; }
+.resident-form .table-actions { margin: 0; }
+.resident-form [role="status"]:empty { display: none; }
+.resident-source { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .65rem .8rem; }
+.resident-source .resident-fields { margin-top: .7rem; }
+.resident-steps, .road-review-steps ol { padding-inline-start: 1.4rem; }
+.resident-steps li + li, .road-review-steps li + li { margin-top: .5rem; }
+.resident-upload .button { justify-self: start; }
+.resident-guide { align-self: start; }
+.road-review > * + * { margin-top: 1.1rem; }
+.road-comparison-data caption { padding: .7rem; text-align: start; font-weight: 700; }
+.road-comparison-data :is(th, td) { min-width: 10rem; vertical-align: top; }
+.road-comparison-data td { min-width: 12rem; }
+.road-review-steps h3, .road-review-sources h3 { margin-bottom: .55rem; }
+.road-lifecycle form { display: grid; gap: .8rem; margin-top: .85rem; }
+.road-lifecycle form > .button { justify-self: start; }
+.road-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.road-option { display: grid; min-width: 0; gap: .65rem; margin: 0; padding: .7rem; border: 1px solid var(--line-dark); border-radius: var(--radius-sm); }
+.road-option legend { padding-inline: .35rem; font-weight: 750; }
+.road-results { display: grid; gap: .35rem; padding: .8rem; border-radius: var(--radius-sm); background: var(--pine-light); }
+.road-results div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .7rem; }
+.road-results strong { font-variant-numeric: tabular-nums; }
+
 @media (max-width: 42rem) {
   .budget-summary-grid { grid-template-columns: minmax(0, 1fr); }
   .js .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
@@ -794,6 +820,7 @@ html:not(.js) .js-only { display: none; }
   .js .site-nav { display: none; grid-column: 1 / -1; grid-row: 2; margin: 0; padding-block: .25rem; flex-wrap: wrap; }
   .js .site-header[data-menu-open] .site-nav { display: flex; }
   .chart-row { grid-template-columns: 4.85rem minmax(0, 1fr); }
+  .road-inputs { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
   .worksheet-page .worksheet-table td { height: 2cm; }

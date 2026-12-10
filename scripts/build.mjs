@@ -7,6 +7,7 @@ import {
   home, issuePage, issuesPage, layout, toursPage, villagePage, villagesPage, worksheetPage,
 } from './pages.mjs';
 import { tags, statuses, stages } from './ui.mjs';
+import { reportPage, reviewPage } from './reports.mjs';
 
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const content = read('data/content.json');
@@ -15,7 +16,7 @@ const config = read('data/site.json');
 const baseUrl = new URL(process.env.SITE_URL || config.siteUrl);
 baseUrl.pathname = baseUrl.pathname.replace(/\/?$/, '/');
 const model = {
-  content, budget, siteUrl: baseUrl.href, contactEmail: config.contactEmail,
+  content, budget, siteUrl: baseUrl.href, contactEmail: config.contactEmail, reportIntake: config.reportIntake,
   villageById: new Map(content.villages.map((village) => [village.id, village])),
   issueById: new Map(content.issues.map((issue) => [issue.id, issue])),
 };
@@ -40,6 +41,18 @@ const fields = (row, names) => names.forEach((key) => localized(row[key], row.id
 
 assert.equal(baseUrl.protocol, 'https:', 'The public site metadata uses HTTPS');
 assert(!config.contactEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.contactEmail), 'Invalid project inbox');
+if (config.reportIntake) {
+  const { post, response, entry, upload, communityUrl } = config.reportIntake;
+  for (const [kind, value] of [['formResponse', post], ['viewform', response], ['viewform', upload?.url]].filter(([, value]) => value)) {
+    reference(value, 'Resident intake ' + kind);
+    const url = new URL(value);
+    assert.equal(url.hostname, 'docs.google.com', 'Intake must use Google Forms');
+    assert(new RegExp('^/forms/d/e/[A-Za-z0-9_-]+/' + kind + '$').test(url.pathname), 'Invalid Google Forms endpoint');
+  }
+  if (post) assert(/^entry\.\d+$/.test(entry), 'Report field ID is required for a form POST');
+  if (upload) amount(upload.maxMegabytes, 'Upload file size limit');
+  if (communityUrl) reference(communityUrl, 'Ganga River Circle source link');
+}
 assert.equal(content.villages.length, 5, 'Expected five LGD villages');
 assert.equal(new Set(content.villages.map(({ code }) => code)).size, 5, 'Village codes must be unique');
 
@@ -80,6 +93,17 @@ for (const issue of content.issues) {
   if (issue.video) {
     assert(/^[A-Za-z0-9_-]{11}$/.test(issue.video.id), issue.id + '.video.id');
     localized(issue.video.transcript, issue.id + '.video.transcript');
+  }
+  if (issue.roadComparison) {
+    for (const key of ['title', 'summary', 'verdict']) localized(issue.roadComparison[key], issue.id + '.' + key);
+    for (const option of issue.roadComparison.options) {
+      for (const key of ['title', 'where', 'upfront', 'maintenance', 'limits']) localized(option[key], issue.id + '.roadComparison.' + key);
+    }
+    issue.roadComparison.steps.forEach((step) => localized(step, issue.id + '.roadComparison.steps'));
+    for (const source of issue.roadComparison.sources) {
+      localized(source.label, issue.id + '.roadComparison.source.label');
+      reference(source.url, issue.id + '.roadComparison.source.url');
+    }
   }
 }
 unique(content.works, 'work');
@@ -146,7 +170,7 @@ const pages = [
   ['', home], ['villages', villagesPage], ...content.villages.map((item) => ['villages/' + item.id, (ctx) => villagePage(ctx, item)]),
   ['issues', issuesPage], ...content.issues.map((item) => ['issues/' + item.id, (ctx) => issuePage(ctx, item)]),
   ['budget', budgetPage], ['commitments', commitmentsPage], ['community', communityPage],
-  ['tours', toursPage], ['worksheet', worksheetPage], ['about', aboutPage],
+  ['tours', toursPage], ['report', reportPage], ['review', reviewPage], ['worksheet', worksheetPage], ['about', aboutPage],
 ];
 const routes = [];
 for (const lang of ['hi', 'en']) {

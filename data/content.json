@@ -688,8 +688,8 @@
         "en": "Monsoon waterlogging and roads"
       },
       "summary": {
-        "hi": "जुलाई 2024 में जमरानी नहर के उफान से गंगापुर कबड़वाल और आसपास जलभराव की खबर आई। नालियों और सड़क पार निकासी का संयुक्त निरीक्षण ज़रूरी है।",
-        "en": "July 2024 reporting linked Jamrani Canal overflow to waterlogging in and around Gangapur Kabdwal. Inspect drains and crossings with the responsible agencies."
+        "hi": "जुलाई 2024 में जमरानी नहर उफनने से गंगापुर कबड़वाल और आसपास जलभराव की खबर आई। जहाँ सड़क बार-बार टूटती है, वहाँ पहले नुकसान और निकासी दर्ज करें। फिर मरम्मत, डामर, सीमेंट कंक्रीट और पेवर की कुल लागत तुलना करें।",
+        "en": "July 2024 reporting linked Jamrani Canal overflow to waterlogging around Gangapur Kabdwal. Where a road keeps breaking, record the damage and drainage first, then compare the full costs of repair, asphalt, concrete and pavers."
       },
       "evidence": [
         {
@@ -718,20 +718,24 @@
         }
       ],
       "causes": {
-        "hi": "अतिरिक्त पानी, बंद नालियाँ और सड़क के नीचे सीमित निकासी क्षमता संभावित कारण हैं। पानी बहने के रास्ते का सर्वेक्षण करें।",
-        "en": "Possible causes include extra upstream flow, blocked drainage and limited crossing capacity. Survey actual flood paths."
+        "hi": "जलभराव में ऊपर से अधिक बहाव, बंद नालियाँ या पुलिया की सीमित क्षमता की भूमिका हो सकती है। सड़क में गड्ढे, धँसाव या दरार के पीछे कमजोर आधार, किनारे का कटाव, पाइप की खुदाई या भारी वाहनों का भार भी हो सकता है। कौन-सा कारण लागू है, यह स्थान देखकर तय होगा।",
+        "en": "Flooding may reflect upstream flow, blocked drains or limited culvert capacity. Potholes, rutting and cracks may also reflect a weak base, shoulder erosion, utility cuts or heavy traffic. Diagnose the specific segment before choosing its surface."
       },
       "office": {
         "hi": "सिंचाई विभाग, लोक निर्माण विभाग, ग्राम पंचायत और जिला आपदा प्रबंधन।",
         "en": "Irrigation Department, Public Works Department, Gram Panchayat and district disaster management."
       },
       "measure": {
-        "hi": "समान बारिश के बाद जलभराव का क्षेत्र, पानी उतरने और सड़क खुलने में लगा समय।",
-        "en": "Flood extent after comparable rain, drainage time and road reopening time."
+        "hi": "समान बारिश के बाद पानी उतरने का समय, फिर से बने गड्ढे और मरम्मत का खर्च दर्ज करें। पहले मानसून के बाद उसी खंड की तस्वीर लेकर जाँच दोहराएँ।",
+        "en": "After comparable rainfall, record time to drain, recurring potholes and repair spending. Repeat the same photographs and inspection after the first monsoon."
       },
       "next": {
-        "hi": "मानसून से पहले संयुक्त निरीक्षण में निचले स्थान, पुलिया और नाले देखें। अगली बारिश में उन्हीं जगहों का रिकॉर्ड लें।",
-        "en": "Inspect low points, culverts and drains before monsoon. Document the same locations after rainfall."
+        "hi": "बार-बार टूटने वाले एक खंड की शुरुआत और अंत पहचानें। सूखे में और बारिश के बाद के फ़ोन वीडियो व पिछली मरम्मत की तारीख जोड़ें। सड़क के जिम्मेदार कार्यालय से निकासी और आधार की जाँच तथा विकल्पों के मदवार अनुमान माँगें।",
+        "en": "Identify the ends of one recurring failure. Add phone footage in dry and wet conditions and the last repair date. Ask the road owner for a drainage and base inspection and itemised estimates for the options."
+      },
+      "itinerary": {
+        "hi": "सुरक्षित किनारे से पहले जगह की पहचान दिखाएँ, फिर गड्ढा या धँसाव, पानी आने की दिशा, नाली या पुलिया और निकास दिखाएँ। अगर संभव हो, उसी कोण से सूखे और बारिश के बाद के छोटे वीडियो लें।",
+        "en": "From a safe roadside position, show a recognisable landmark, then the pothole or rut, the direction of water flow, the drain or culvert and its outlet. Where practical, capture short clips from the same angle in dry conditions and after rain."
       },
       "options": [
         {
@@ -766,11 +770,121 @@
             "hi": "माप, स्वीकृत डिज़ाइन और मदवार सरकारी दरों से अनुमान लें।",
             "en": "Prepare a measured estimate from approved design and applicable schedules of rates."
           }
+        },
+        {
+          "id": "road-section-repair",
+          "title": {
+            "hi": "आधार सही हो तो सड़क के खराब हिस्से की मरम्मत",
+            "en": "Repair failed sections where the base is sound"
+          },
+          "description": {
+            "hi": "निकासी और किनारे ठीक करके गड्ढे की गहराई तक स्थानीय मरम्मत कराएँ। अगली बारिश के बाद देखें कि उसी जगह फिर नुकसान हुआ या नहीं।",
+            "en": "Restore drainage and the shoulder, make a local repair to the depth of the defect, then check whether damage returns after the next rains."
+          },
+          "costNote": {
+            "hi": "खराब क्षेत्रफल, क्षतिग्रस्त परतों की गहराई और निकासी का काम मापें। लंबी अवधि की तुलना में दोबारा मरम्मत का खर्च जोड़ें।",
+            "en": "Measure damaged area, depth of affected layers and drainage work. Include repeat repair costs in the long-term comparison."
+          }
+        },
+        {
+          "id": "road-durable-wet-section",
+          "title": {
+            "hi": "जलभराव वाले छोटे खंड के लिए सीमेंट कंक्रीट का अनुमान",
+            "en": "Price cement concrete for a short wet section"
+          },
+          "description": {
+            "hi": "बार-बार खराब होने वाले आबादी के हिस्से में सही आधार, पैनल वाली कंक्रीट और निकासी का संयुक्त विकल्प बनवाएँ। सूखे हिस्से में मरम्मत या डामर की तुलना करें।",
+            "en": "For a recurring wet failure in a built-up section, ask for a combined design for the base, jointed concrete and drainage. Compare repair or asphalt on the dry approach."
+          },
+          "costNote": {
+            "hi": "स्थानीय दरों में आधार, स्लैब, जोड़, तराई, नाली, पुलिया, रखरखाव और आवागमन बंद रहने का असर शामिल करें।",
+            "en": "Use local rates for the base, slab, joints, curing, drainage, culverts and maintenance. Compare the disruption from closures as well."
+          }
         }
       ],
+      "roadComparison": {
+        "title": {
+          "hi": "डामर, सीमेंट कंक्रीट या पेवर?",
+          "en": "Asphalt, cement concrete or pavers?"
+        },
+        "summary": {
+          "hi": "कम यातायात वाली ग्रामीण सड़क के लिए भारतीय सड़क कांग्रेस के दिशानिर्देश डामर वाली लचीली सतह के डिज़ाइन में 10 वर्ष का आधार लेते हैं। दिशानिर्देशों के अनुसार बनाई गई सीमेंट कंक्रीट सतह के लिए 20 वर्ष या अधिक का डिज़ाइन जीवन है। वास्तविक उम्र तय करने में मिट्टी, निकासी, भारी वाहन, काम की गुणवत्ता और रखरखाव की भूमिका है। 30 वर्ष का लक्ष्य हो तो उसकी अलग डिज़ाइन और लागत माँगें।",
+          "en": "Indian Roads Congress guidance uses a 10-year design period for low-volume flexible rural pavements and describes a design life of 20 years or more for cement concrete built to its guidance. Actual service depends on soil, drainage, heavy traffic, workmanship and upkeep. Ask the road engineer to price and substantiate a 30-year target separately."
+        },
+        "options": [
+          {
+            "title": { "hi": "स्थानीय मरम्मत और निकासी", "en": "Local repairs and drainage" },
+            "where": { "hi": "कुछ गड्ढे या किनारे का कटाव, जहाँ सड़क का आधार मजबूत है।", "en": "Isolated potholes or shoulder damage where the base is sound." },
+            "upfront": { "hi": "खराब क्षेत्र की कटाई और भराई, नाली की सफाई या मरम्मत, और किनारे सुधारने की लागत लें।", "en": "Price cutting and patching damaged areas, clearing or fixing drains, and repairing shoulders." },
+            "maintenance": { "hi": "बारिश के बाद निरीक्षण, नियमित सफाई और ज़रूरत पर स्थानीय पैच।", "en": "Inspect after rain, clear drains regularly and patch local defects as needed." },
+            "limits": { "hi": "धँसाव या पूरी चौड़ाई में बार-बार दरार हो तो पहले आधार की जाँच करें।", "en": "Settlement or repeated cracking across the road calls for a base investigation." }
+          },
+          {
+            "title": { "hi": "आधार सुधारकर डामर की सतह", "en": "Asphalt after correcting the base" },
+            "where": { "hi": "अच्छी निकासी वाले संपर्क मार्ग, जहाँ मौजूदा आधार को किफ़ायती ढंग से दोबारा इस्तेमाल या मजबूत किया जा सके।", "en": "Well-drained approaches where the existing base can be reused or strengthened economically." },
+            "upfront": { "hi": "आधार सुधार, डामर की परत, निकासी और किनारों का मूल्य लें।", "en": "Price base repairs, the asphalt layer, drainage and shoulders." },
+            "maintenance": { "hi": "दरारों और गड्ढों की मरम्मत, नाली सफाई और हालत के अनुसार अगली सतह बिछाने का खर्च।", "en": "Allow for crack and pothole repairs, drain maintenance and condition-based resurfacing." },
+            "limits": { "hi": "भरा हुआ पानी और कमजोर आधार पहले ठीक करें। केवल ऊपर की परत बदलने से नुकसान दोहराया जा सकता है।", "en": "Resolve standing water and weak layers first. Surface-only renewal can repeat the same failure." }
+          },
+          {
+            "title": { "hi": "पैनल वाली सीमेंट कंक्रीट और निकासी", "en": "Jointed cement concrete and drainage" },
+            "where": { "hi": "आबादी का छोटा खंड, जहाँ जलभराव या बार-बार टूटने का प्रमाण हो और निकासी बहाली संभव हो।", "en": "A short built-up section with documented wet-weather failures and a feasible drainage outlet." },
+            "upfront": { "hi": "उपयुक्त आधार, डिजाइन के अनुसार स्लैब, जोड़, तराई, नालियाँ और पुलिया का मूल्य लें।", "en": "Price the designed base and slab, joints, curing, drains and crossings." },
+            "maintenance": { "hi": "नालियाँ साफ रखें, जोड़ जाँचें और टूटे किनारों या स्लैब की ज़रूरत के अनुसार मरम्मत करें।", "en": "Keep drains clear, inspect joints, and repair damaged edges or slabs as needed." },
+            "limits": { "hi": "काम के दौरान रास्ता बंद रह सकता है। ढलाई, जोड़, तराई या आधार खराब हो तो स्लैब भी जल्दी टूट सकते हैं।", "en": "Construction can require closures. Poor workmanship, joints, curing or support can shorten slab life." }
+          },
+          {
+            "title": { "hi": "इंटरलॉकिंग कंक्रीट पेवर", "en": "Interlocking concrete pavers" },
+            "where": { "hi": "छोटी गलियाँ जहाँ पाइप या केबल तक समय-समय पर पहुँच चाहिए और भार के अनुकूल डिज़ाइन बन सकता है।", "en": "Short lanes where pipes or cables may need periodic access and the design can accommodate traffic loads." },
+            "upfront": { "hi": "दबाया हुआ आधार, बिछावन, ट्रैफिक के अनुसार ब्लॉक, मज़बूत किनारे और निकासी का मूल्य लें।", "en": "Price the compacted base, bedding, traffic-rated blocks, edge restraints and drainage." },
+            "maintenance": { "hi": "पाइप का काम हो तो ब्लॉक उठाकर फिर बिछाए जा सकते हैं। धँसाव, ढीले किनारे और जोड़ों की रेत की जाँच रखें।", "en": "Lift and reinstate blocks for utility work. Check settlement, edge restraint and joint sand." },
+            "limits": { "hi": "कमज़ोर आधार या खुले किनारे से ब्लॉक खिसक सकते हैं। नाली की क्षमता अलग से तय करें।", "en": "Weak support or edges can let blocks move. Size the drains for the actual runoff." }
+          }
+        ],
+        "steps": [
+          {
+            "hi": "एक ही लंबाई और चौड़ाई का खंड तुलना में रखें। शुरुआत और अंत, सड़क का मालिक, क्षतिग्रस्त हिस्सा, नाली से पानी जाने की जगह और ट्रैक्टर, ट्रक या बसों की आवाजाही दर्ज करें। इंजीनियर से आधार और नीचे की मिट्टी की जाँच कराएँ।",
+            "en": "Use the same segment and width for every option. Record endpoints, road owner, damage, drainage outlet and tractor, truck or bus traffic. Have the road engineer check the base and underlying soil."
+          },
+          {
+            "hi": "नैनीताल की लागू दरों से मदवार अनुमान माँगें। सतह, आधार, नाली और पुलिया की लागत अलग दिखाएँ। मिसाल के लिए 100 मीटर लंबा और 3 मीटर चौड़ा हिस्सा 300 वर्ग मीटर होता है। यह माप का उदाहरण है। स्थानीय चौड़ाई और परतें स्थल पर तय होंगी।",
+            "en": "Request itemised estimates using applicable Nainital rates. Separate pavement, base, drains and crossings. A 100 m by 3 m segment has 300 square metres of surface as a measurement example. The field survey determines the actual width and layer quantities."
+          },
+          {
+            "hi": "समान 25-वर्षीय अवधि पर निर्माण, नाली सफाई, पैच, नई डामर परत, जोड़ या ब्लॉक की मरम्मत और बड़े नवीनीकरण का सालवार खर्च रखें। भविष्य के खर्च को आज की कीमत में बदलने के लिए एक ही दर इस्तेमाल करें। जल्दी मरम्मत की ज़रूरत पड़े तो तुलना फिर देखें।",
+            "en": "Compare all options over the same 25 years. Log construction, drain cleaning, patches, asphalt renewal, joint or block repairs and major rehabilitation by year. Use one discount rate to express future spending in today’s money, and test whether earlier repairs change the result."
+          }
+        ],
+        "sources": [
+          {
+            "label": { "hi": "पीएमजीएसवाई-IV दिशानिर्देश · धारा 6.8–6.11", "en": "PMGSY-IV guidelines · sections 6.8–6.11" },
+            "url": "https://pmgsy.nic.in/sites/default/files/document_nrida/PMGSY-IV_Final_Guidelines.pdf#page=12"
+          },
+          {
+            "label": { "hi": "भारतीय सड़क कांग्रेस · कम यातायात वाली सीमेंट कंक्रीट सड़कों के दिशानिर्देश", "en": "Indian Roads Congress · low-volume concrete pavement design" },
+            "url": "https://gpims.wb.gov.in/Engineering/Codes/IRCSP062.pdf#page=11"
+          },
+          {
+            "label": { "hi": "नियंत्रक एवं महालेखा परीक्षक · डिज़ाइन जीवन और समय से पहले आई खराबी", "en": "Comptroller and Auditor General · design life and premature failures" },
+            "url": "https://cag.gov.in/webroot/uploads/download_audit_report/2025/Report-of-the-Comptroller-and-Auditor-General-of-India-for-the-period-ended-March-2022_-Compliance-Audit---Civil-and-Commercial_English-069ca28e4637b80.93319493.pdf#page=189"
+          },
+          {
+            "label": { "hi": "ग्रामीण सड़क विनिर्देश · इंटरलॉकिंग ब्लॉक", "en": "Rural road specifications · interlocking blocks" },
+            "url": "https://pmgsy.nic.in/sites/default/files/document_nrida/MORD_Specification_for_Rural_Roads-2014.pdf#page=452"
+          },
+          {
+            "label": { "hi": "उत्तराखंड लोक निर्माण विभाग · दर अनुसूची पोर्टल", "en": "Uttarakhand PWD · Schedule of Rates portal" },
+            "url": "https://mis.pwduk.in/pwd/sor"
+          }
+        ],
+        "verdict": {
+          "hi": "पहले सूखे और गीले हिस्से अलग जाँचें। उपयुक्त आधार वाले सूखे हिस्से में उसे बनाए रखकर मरम्मत या डामर का अनुमान लें। आबादी के बार-बार भीगने वाले हिस्से में पक्की निकासी के साथ सीमेंट कंक्रीट का अनुमान तुलना में रखें। इस खंड की अंतिम पसंद और रुपये का अनुमान स्थल की जाँच के बाद तय होंगे।",
+          "en": "Check dry and wet sections separately. Price repair or asphalt where a dry section has a reusable base. For the repeatedly wet section through homes, price concrete together with effective drainage. Choose the surface and publish a rupee estimate after the site inspection."
+        }
+      },
       "script": {
-        "hi": "यहाँ सड़क से पानी निकलने का रास्ता देखें। निचली जगह, पुलिया और आगे जाने वाली नाली को एक ही क्रम में दर्ज करें। अगली भारी बारिश के बाद इसी जगह लौटकर पानी फैलने और उतरने का समय तुलना करें।",
-        "en": "Look at the drainage path from the road. Record the low point, crossing and downstream outlet in sequence. Return after heavy rain to compare flood extent and time to drain."
+        "hi": "यह गड्ढा किस जगह है और पिछली मरम्मत कब हुई थी? यहाँ से पानी किस ओर जाता है? खराब हिस्सा, नाली और निकास दिखाएँ। अगली बारिश के बाद फिर जाँचेंगे और देखेंगे कि छोटी मरम्मत काफी है या इस हिस्से में निकासी के साथ नई सतह चाहिए।",
+        "en": "Where is the damage and when was this spot last repaired? Where does rainwater go from here? Show the broken section, the drain and the outlet. We can revisit after rain and compare a local repair with a new surface and drainage on this section."
       }
     }
   ],

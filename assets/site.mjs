@@ -1,4 +1,6 @@
 import { scenario } from './budget.mjs';
+import { setupRoadLifecycle } from './road-lifecycle.mjs';
+import { setupReporter, setupReview } from './resident-intake.mjs';
 
 document.documentElement.classList.add('js');
 
@@ -243,6 +245,9 @@ for (const form of document.querySelectorAll('form[data-issue-filter]')) setupIs
 for (const select of document.querySelectorAll('[data-year-select]')) setupYearSelection(select);
 for (const button of document.querySelectorAll('[data-video-button]')) setupVideo(button);
 for (const root of document.querySelectorAll('[data-planner]')) setupPlanner(root);
+for (const form of document.querySelectorAll('[data-road-lifecycle]')) setupRoadLifecycle(form, document.documentElement.lang);
+for (const form of document.querySelectorAll('[data-resident-form]')) setupReporter(form, document.documentElement.lang);
+for (const form of document.querySelectorAll('[data-review-form]')) setupReview(form, document.documentElement.lang);
 for (const button of document.querySelectorAll('[data-menu-toggle]')) setupMenu(button);
 for (const button of document.querySelectorAll('[data-print]')) {
   button.addEventListener('click', () => window.print());

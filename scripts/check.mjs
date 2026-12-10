@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { annualTotals, historicalTotals, poolAvailable, scenario } from '../assets/budget.mjs';
+import { prepareReport, analysisBrief } from '../assets/resident-report.mjs';
+import { discountedRoadCost } from '../assets/road-lifecycle.mjs';
 
 const data = JSON.parse(readFileSync('data/budget.json', 'utf8'));
 const latest = data.years.at(-1);
@@ -35,4 +37,23 @@ for (const [path, lang] of [['budget', 'hi'], ['en/budget', 'en']]) {
   assert(html.includes('panchayat-accounts.csv'));
   assert(!html.includes('NaN') && !html.includes('[object Object]'));
 }
-console.log('Accounting, cancellation, carryover, funding and planner checks passed.');
+const report = prepareReport({
+  village: 'indrapur', topic: 'roads', observedOn: '2026-12-10', landmark: 'School junction',
+  observation: 'Water pooled after rain.', mediaUrl: 'https://example.com/private-clip', issueId: 'monsoon-waterlogging',
+}, 'en');
+assert.deepEqual(report.errors, []);
+assert(report.text.includes('private-clip'));
+assert(!analysisBrief(report.report, 'en').includes('private-clip'));
+assert(prepareReport({ ...report.report, observedOn: '2026-02-30' }, 'en').errors.length > 0);
+assert(prepareReport({ ...report.report, mediaUrl: 'http://example.com/private-clip' }, 'en').errors.length > 0);
+assert.equal(discountedRoadCost({ initialInr: 100000, annualInr: 1000, renewalInr: 30000, renewalEveryYears: 10, horizonYears: 25, discountPct: 0 }), 185000);
+assert.equal(discountedRoadCost({ initialInr: 500, annualInr: 50, renewalInr: 100, renewalEveryYears: 20, horizonYears: 20, discountPct: 0 }), 1500);
+assert.equal(discountedRoadCost({ initialInr: 500, annualInr: 50, renewalInr: 100, horizonYears: 20, discountPct: 0 }), null);
+for (const folder of ['dist', 'dist/en']) {
+  const intake = readFileSync(folder + '/report/index.html', 'utf8');
+  assert(intake.includes('data-report-transport method="post"'));
+  assert(intake.includes('name="entry.610661178"'));
+  const road = readFileSync(folder + '/issues/monsoon-waterlogging/index.html', 'utf8');
+  assert(road.includes('id="road-options"') && road.includes('data-road-lifecycle'));
+}
+console.log('Accounting, funding, resident intake, and road comparisons passed.');
