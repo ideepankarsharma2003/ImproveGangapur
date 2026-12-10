@@ -157,7 +157,7 @@
             "hi": "नाबार्ड की 2025–26 नैनीताल योजना में पाँच हेक्टेयर ड्रिप सिंचाई का इकाई लागत संदर्भ ₹4,70,306 है।",
             "en": "NABARD’s 2025–26 Nainital plan lists ₹4,70,306 as a unit-cost benchmark for five hectares of drip irrigation."
           },
-          "url": "https://www.nabard.org/auth/writereaddata/tender/pub_1612241113411235.pdf",
+          "url": "https://www.nabard.org/auth/writereaddata/tender/pub_1612241113411235.pdf#page=99",
           "label": {
             "hi": "नाबार्ड नैनीताल योजना 2025–26",
             "en": "NABARD Nainital plan 2025–26"
@@ -240,11 +240,16 @@
             "en": "Compare a five-hectare system where farms have a reliable water source."
           },
           "costNote": {
-            "hi": "₹4,70,306 की नाबार्ड दर केवल तुलनात्मक संदर्भ है। स्थानीय भाव और संचालन खर्च लेना बाकी है।",
-            "en": "The ₹4,70,306 NABARD figure is a benchmark. Confirm site prices and operating cost."
+            "hi": "नैनीताल की 2025–26 ऋण योजना में पाँच हेक्टेयर की प्रति इकाई लागत। स्थानीय दरों और संचालन खर्च की पुष्टि बाकी है।",
+            "en": "Five-hectare unit cost from Nainital’s 2025–26 credit plan. Local rates and running costs still need confirmation."
           },
           "capitalInr": 470306,
-          "estimateKind": "benchmark"
+          "estimateKind": "benchmark",
+          "url": "https://www.nabard.org/auth/writereaddata/tender/pub_1612241113411235.pdf#page=99",
+          "sourceLabel": {
+            "hi": "नाबार्ड नैनीताल योजना · अनुबंध I, जल संसाधन, मद 2",
+            "en": "NABARD Nainital plan · Annexure I, Water Resources, item 2"
+          }
         }
       ],
       "itinerary": {
@@ -405,7 +410,7 @@
           }
         },
         {
-          "date": "2026-04-06",
+          "date": "2026-04-09",
           "text": {
             "hi": "हरिद्वार के देवपुरा क्षेत्र में 8.5 किमी की सौर बाड़ का टेंडर मूल्य ₹48.48 लाख था। यह दूसरे स्थल की तुलना है।",
             "en": "A Haridwar tender listed ₹48.48 lakh for 8.5 km of fencing in Devpura. This is a comparison from a different site."
@@ -472,11 +477,16 @@
             "en": "Scope new fencing after the Forest Department confirms route and design."
           },
           "costNote": {
-            "hi": "हरिद्वार में 8.5 किमी के लिए ₹48.48 लाख का टेंडर एक अलग परियोजना का संदर्भ है।",
-            "en": "The Haridwar tender for ₹48.48 lakh over 8.5 km is a benchmark from a different project."
+            "hi": "हरिद्वार के देवपुरा में 8.5 किमी सौर बाड़ का प्रकाशित निविदा मूल्य। गंगापुर में लंबाई, डिज़ाइन और लागत की जाँच बाकी है।",
+            "en": "Published tender value for 8.5 km of solar fencing in Devpura, Haridwar. Gangapur needs its own length, design and estimate."
           },
           "capitalInr": 4848000,
-          "estimateKind": "benchmark"
+          "estimateKind": "benchmark",
+          "url": "https://uktenders.gov.in/nicgep/app?component=%24DirectLink&page=FrontEndViewTender&service=direct&sp=SPafGrImafeJ0YiLUg1unsA%3D%3D",
+          "sourceLabel": {
+            "hi": "उत्तराखंड ई-निविदा · 2026_IRDCE_94069_1",
+            "en": "Uttarakhand e-procurement · tender 2026_IRDCE_94069_1"
+          }
         }
       ],
       "script": {
@@ -496,8 +506,8 @@
         "en": "Stray cattle and shelter operations"
       },
       "summary": {
-        "hi": "2024 में किसानों ने फसल नुकसान की शिकायत की। सितंबर 2025 में नगर पंचायत ने स्थानीय गौशाला में ₹55 लाख का शेड खोला। अब गाँव से पशु संग्रह की व्यवस्था की पुष्टि चाहिए।",
-        "en": "Farmers reported crop damage in 2024. The municipal council opened a ₹55 lakh shelter shed in September 2025. The availability of cattle collection in the village still needs confirmation."
+        "hi": "2024 में किसानों ने फसल नुकसान की शिकायत की। सितंबर 2025 में नगर पंचायत ने स्थानीय गौशाला में शेड खोला। अब गाँव से पशु संग्रह की व्यवस्था की पुष्टि चाहिए।",
+        "en": "Farmers reported crop damage in 2024. The municipal council opened a shed at the local cattle shelter in September 2025. Cattle collection in the village remains unverified."
       },
       "evidence": [
         {
@@ -580,8 +590,8 @@
             "en": "Compare new capacity, feed and staffing with better use of existing space."
           },
           "costNote": {
-            "hi": "₹55 लाख का शेड अलग पूरा हुआ काम है। विस्तार के लिए नया अनुमान चाहिए।",
-            "en": "The ₹55 lakh shed is a prior completed milestone. Expansion needs its own estimate."
+            "hi": "मौजूदा शेड का उद्घाटन हो चुका है। नए विस्तार के लिए अलग स्थानीय अनुमान चाहिए।",
+            "en": "The existing shed has opened. An expansion needs its own local estimate."
           }
         }
       ],
@@ -1178,7 +1188,20 @@
       "fy": "2022–23",
       "stage": "approved",
       "url": "https://pwduk.in/dms/lists-2?catid=123&id=2916%3A102758&task=download.send#page=1",
-      "sanctionInr": 4798000
+      "sanctionInr": 4798000,
+      "moneySources": {
+        "sanctionInr": {
+          "url": "https://pwduk.in/dms/lists-2?catid=123&id=2916%3A102758&task=download.send#page=1",
+          "label": {
+            "hi": "लोक निर्माण विभाग का स्वीकृति आदेश · I/102785/2023",
+            "en": "PWD sanction order · I/102785/2023"
+          },
+          "scope": {
+            "hi": "27 फ़रवरी 2023 का आदेश। यह दोनों मार्गों के पूरे पैकेज की स्वीकृति है। गंगापुर वाले खंड की अलग राशि दर्ज नहीं है।",
+            "en": "Order dated 27 February 2023. It sanctions the full two-road package. The amount for the Gangapur section is unspecified."
+          }
+        }
+      }
     },
     {
       "id": "gaushala-tubewell-tender",
@@ -1213,7 +1236,20 @@
       "fy": "2025–26",
       "stage": "opened",
       "url": "https://kurmanchaltimes.com/lotni-inaugurated-the-shed-at-a-cost-of-rs-55-lakh-at-gaushala-in-gangapur-kabdwal/",
-      "reportedCostInr": 5500000
+      "reportedCostInr": 5500000,
+      "moneySources": {
+        "reportedCostInr": {
+          "url": "https://kurmanchaltimes.com/lotni-inaugurated-the-shed-at-a-cost-of-rs-55-lakh-at-gaushala-in-gangapur-kabdwal/",
+          "label": {
+            "hi": "कूर्मांचल टाइम्स · शेड उद्घाटन की खबर",
+            "en": "Kurmanchal Times · shed opening coverage"
+          },
+          "scope": {
+            "hi": "स्थानीय समाचार में बताई गई लागत। नगर पंचायत का स्वीकृति या भुगतान रिकॉर्ड अभी सत्यापित नहीं है।",
+            "en": "Cost reported by local news. The municipal sanction and payment records remain unverified."
+          }
+        }
+      }
     }
   ]
 }

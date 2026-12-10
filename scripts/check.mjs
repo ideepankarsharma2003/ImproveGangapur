@@ -36,6 +36,9 @@ for (const [path, lang] of [['budget', 'hi'], ['en/budget', 'en']]) {
   assert(html.includes('₹' + new Intl.NumberFormat('en-IN').format(annualTotals(latest).closingInr)));
   assert(html.includes('data-scenario'));
   assert(html.includes('panchayat-accounts.csv'));
+  assert(html.includes('class="amount-evidence"><span class="amount-value">₹47,98,000</span>'));
+  assert(html.includes('class="amount-evidence"><span class="amount-value">₹55,00,000</span>'));
+  assert(html.includes('egramswaraj.gov.in/FileRedirect.jsp?FD=ExpFY2026-2027'));
   assert(!html.includes('NaN') && !html.includes('[object Object]'));
 }
 const report = prepareReport({
@@ -60,5 +63,9 @@ for (const folder of ['dist', 'dist/en']) {
   assert(intake.includes('name="entry.610661178"'));
   const road = readFileSync(folder + '/issues/monsoon-waterlogging/index.html', 'utf8');
   assert(road.includes('id="road-options"') && road.includes('data-road-lifecycle'));
+  const irrigation = readFileSync(folder + '/issues/irrigation-access/index.html', 'utf8');
+  assert(irrigation.includes('₹4,70,306') && irrigation.includes('pub_1612241113411235.pdf#page=99'));
+  const forest = readFileSync(folder + '/issues/forest-crop-damage/index.html', 'utf8');
+  assert(forest.includes('₹48,48,000') && forest.includes('2026_IRDCE_94069_1'));
 }
 console.log('Editorial navigation, portfolio links, accounting, resident intake, and road comparisons passed.');

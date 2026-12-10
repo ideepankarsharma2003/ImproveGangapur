@@ -284,6 +284,9 @@
   color: #fffdf6;
 }
 
+.editorial-home .home-ledger-source { font-size: .85rem; }
+.editorial-home .home-ledger-source a { color: var(--journal-lime); }
+
 .editorial-home .home-ledger :is(.eyebrow, .budget-metric, .budget-label) { color: #dce5d5; }
 .editorial-home .home-ledger .meta { max-width: 34ch; color: #dce5d5; }
 

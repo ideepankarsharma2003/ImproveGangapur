@@ -168,6 +168,10 @@ function displayStats(ctx, year) {
     <div class="budget-metric"><span>${e(t('netPaid'))}</span><strong>${money(totals.netPaymentsInr)}</strong></div></div>`;
 }
 
+function statementLink(ctx, year) {
+  return external(year.url, ctx.l(['eGramSwaraj का मासिक विवरण', 'eGramSwaraj monthly statement']));
+}
+
 export function home(ctx) {
   const { t, l, url, file, model } = ctx;
   const latest = model.budget.years.at(-1);
@@ -202,6 +206,7 @@ export function home(ctx) {
       <h2 class="visually-hidden">${e(t('budget'))}</h2>
       ${displayStats(ctx, latest)}
       <p class="meta">${e(t('spendingUnknown'))}</p>
+      <p class="home-ledger-source">${statementLink(ctx, latest)}</p>
       <a class="section-link" href="${url('budget')}">${e(t('viewBudget'))}</a>
     </section>
   </section>`;
@@ -265,16 +270,22 @@ export function issuesPage(ctx) {
     </section></div>` };
 }
 
-function workTable(ctx, works, { issues = false, compact = false } = {}) {
+function workTable(ctx, works, { issues = false } = {}) {
   const { t, l, url, model } = ctx;
-  const amount = (value) => money(value, compact ? t('notAvailable') : '—');
+  const amount = (work, field) => {
+    if (work[field] == null) return `<span aria-hidden="true">—</span><span class="visually-hidden">${e(t('missingMoney'))}</span>`;
+    const { url: sourceUrl, label, scope } = work.moneySources[field];
+    return `<div class="amount-evidence"><span class="amount-value">${money(work[field])}</span>
+      <small>${external(sourceUrl, l(label))}</small><small class="amount-scope">${e(l(scope))}</small></div>`;
+  };
   if (!works.length) return `<p class="empty-state">${e(t('allocationPending'))}</p>`;
   const linkIssues = (ids) => ids.map((id) => `<a href="${url('issues/' + id)}">${e(l(model.issueById.get(id).title))}</a>`).join(' · ');
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="${e(t('workLedger'))}"><table class="data-table works-table">
   <thead><tr><th scope="col">${e(t('project'))}</th><th scope="col">${e(t('owner'))}</th><th scope="col">${e(t('financialYear'))}</th><th scope="col">${e(t('sanctioned'))}</th>
   <th scope="col">${e(t('received'))}</th><th scope="col">${e(t('payments'))}</th><th scope="col">${e(t('committed'))}</th><th scope="col">${e(t('status'))}</th></tr></thead>
-  <tbody>${works.map((work) => `<tr><th scope="row">${external(work.url, l(work.title))}${work.reportedCostInr == null ? '' : `<small>${e(l(['रिपोर्ट में दर्ज लागत', 'Reported project cost']))} · ${money(work.reportedCostInr)}</small>`}${issues ? `<small>${linkIssues(work.issueIds)}</small>` : ''}</th>
-    <td>${e(l(work.owner))}</td><td>${e(work.fy)}</td><td>${amount(work.sanctionInr)}</td><td>${amount(work.receivedInr)}</td><td>${amount(work.paidInr)}</td><td>${amount(work.commitmentInr)}</td><td>${e(l(stages[work.stage] ?? work.stage))}</td></tr>`).join('')}</tbody>
+  <tbody>${works.map((work) => `<tr><th scope="row">${external(work.url, l(work.title))}${issues ? `<small>${linkIssues(work.issueIds)}</small>` : ''}
+    ${work.reportedCostInr == null ? '' : `<div class="reported-amount"><small>${e(l(['समाचार में बताई गई लागत', 'News-reported cost']))}</small>${amount(work, 'reportedCostInr')}</div>`}</th>
+    <td>${e(l(work.owner))}</td><td>${e(work.fy)}</td><td>${amount(work, 'sanctionInr')}</td><td>${amount(work, 'receivedInr')}</td><td>${amount(work, 'paidInr')}</td><td>${amount(work, 'commitmentInr')}</td><td>${e(l(stages[work.stage] ?? work.stage))}</td></tr>`).join('')}</tbody>
   </table></div>`;
 }
 
@@ -289,13 +300,14 @@ function solutionCard(ctx, option, leastCost) {
   const capital = option.capitalRangeInr ?? option.capitalInr;
   const annual = option.annualRangeInr ?? option.annualInr;
   const display = (value) => Array.isArray(value) ? value.map(currency).join('–') : money(value, t('notAvailable'));
+  const capitalLabel = option.estimateKind === 'benchmark' ? l(['प्रकाशित तुलना राशि', 'Published comparison amount']) : t('capital');
   return `<article class="solution-card">
     ${leastCost === option ? `<p class="tag">${e(l(['लक्ष्य पूरा करने का सबसे कम खर्च', 'Lowest cost among options that meet the target']))}</p>` : ''}
     ${option.estimateKind ? `<p class="eyebrow">${e(t(option.estimateKind === 'benchmark' ? 'benchmark' : 'localEstimate'))}</p>` : ''}
     <h3>${e(l(option.title))}</h3><p>${e(l(option.description))}</p>
-    <dl class="cost-pair"><div><dt>${e(t('capital'))}</dt><dd>${display(capital)}</dd></div><div><dt>${e(t('annual'))}</dt><dd>${display(annual)}</dd></div></dl>
+    <dl class="cost-pair"><div><dt>${e(capitalLabel)}</dt><dd>${display(capital)}</dd></div><div><dt>${e(t('annual'))}</dt><dd>${display(annual)}</dd></div></dl>
     <p class="meta">${e(l(option.costNote))}</p>
-    ${option.url ? `<p>${external(option.url, t('source'))}</p>` : ''}
+    ${option.url ? `<p>${external(option.url, l(option.sourceLabel) || t('source'))}</p>` : ''}
   </article>`;
 }
 
@@ -346,8 +358,8 @@ export function issuePage(ctx, issue) {
       </aside>
     </div>
     ${roadReview(ctx, issue.roadComparison)}
-    <section class="section">${sectionHead(t('caseFunds'))}${workTable(ctx, works, { compact: true })}
-    ${works.length && works.every((work) => work.paidInr == null) ? `<p class="meta">${e(l(['इन कामों का वास्तविक भुगतान सत्यापित होना बाकी है।', 'Actual payments on these works still need verification.']))}</p>` : ''}</section>
+    <section class="section">${sectionHead(t('caseFunds'))}${workTable(ctx, works)}
+    ${works.length ? `<p class="meta">${e(l(['डैश वाली रकम के लिए दस्तावेज़ की पुष्टि बाकी है।', 'A dash means the amount still needs a verified record.']))}</p>` : ''}</section>
     ${issue.itinerary || issue.externalVideo || issue.video ? `<section class="section">${sectionHead(t('caseRoute'))}
     ${issue.itinerary ? `<p class="text-measure">${e(l(issue.itinerary))}</p>` : ''}
     ${issue.script ? `<details class="script-notes"><summary>${e(l(['निजी वीडियो के लिए स्क्रिप्ट', 'Script for a personal follow-up']))}</summary><p>${e(l(issue.script))}</p></details>` : ''}
@@ -373,6 +385,7 @@ function budgetsChart(ctx, years) {
 function budgetHistory(ctx) {
   const { t, l, date, file, model } = ctx;
   const { years, sources } = model.budget;
+  const differenceYear = years.find((year) => year.id === '2025-2026');
   return `<section class="section" id="accounts">
     ${sectionHead(t('budgetHistory'), { description: l(['नई प्राप्ति, शुद्ध भुगतान और गणना किए गए शेष। अगले साल का शुरुआती शेष पहले से दर्ज राशि है।', 'New receipts, net payments, and calculated balances. Carryover appears as the following year’s opening balance.']) })}
     ${budgetsChart(ctx, years)}
@@ -383,10 +396,11 @@ function budgetHistory(ctx) {
         const totals = annualTotals(year);
         return `<tr><th scope="row">${e(year.label)}${year.partial ? ` <small>${e(t('partial'))}</small>` : ''}</th>
         <td>${money(year.openingInr)}</td><td>${money(totals.netReceiptsInr)}${totals.netReceiptsInr === 0 ? ` <small>${e(t('verified'))}</small>` : ''}</td><td>${money(totals.netPaymentsInr)}</td>
-        <td>${money(totals.closingInr)}</td><td>${external(year.url, t('openReport'))}<small>${e(date(year.reportDate))}</small></td></tr>`;
+        <td>${money(totals.closingInr)}</td><td>${statementLink(ctx, year)}<small>${e(date(year.reportDate))}</small></td></tr>`;
       }).join('')}</tbody>
     </table></div>
-    <p class="flow-note">${e(l(['2025–26 की ब्लॉक-सारांश रिपोर्ट और पंचायत की मासिक रिपोर्ट में फ़र्क है। यहाँ मासिक विवरण दिया गया है। हस्ताक्षरित कैशबुक से मिलान बाकी है।', 'The FY 2025–26 block summary and monthly statement differ. This table uses the detailed monthly statement. Reconciliation against the signed cashbook is pending.']))} ${external(sources.blockSummary, l(['ब्लॉक रिपोर्ट', 'Block report']))}</p>
+    <p class="flow-note">${e(l(['2025–26 की ब्लॉक और पंचायत रिपोर्ट में प्राप्ति की रकम अलग है। ऊपर पंचायत की मासिक रिपोर्ट के आँकड़े हैं। हस्ताक्षरित कैशबुक से मिलान बाकी है।', 'The FY 2025–26 block summary and Panchayat monthly statement show different receipts. The table uses the Panchayat statement. Reconciliation against the signed cashbook is pending.']))}
+      ${external(sources.blockSummary, l(['ब्लॉक रिपोर्ट', 'Block report']))}${differenceYear ? ' · ' + statementLink(ctx, differenceYear) : ''}</p>
     <h3>${e(t('snapshots'))}</h3>
     <label class="filter-field js-only">${e(t('financialYear'))}<select data-year-select>
       ${[...years].reverse().map((year, index) => `<option value="${e(year.id)}"${index === 0 ? ' selected' : ''}>${e(year.label)}${year.partial ? ' · ' + e(t('partial')) : ''}</option>`).join('')}
@@ -400,13 +414,13 @@ function budgetHistory(ctx) {
         <div><dt>${e(l(['दर्ज भुगतान', 'Gross payments']))}</dt><dd>${money(year.paymentsInr)}</dd></div>
         <div><dt>${e(l(['रद्द या अस्वीकृत भुगतान', 'Cancelled or rejected payments']))}</dt><dd>${money(year.paymentCancellationInr)}</dd></div></dl>
         <p class="meta">${e(t('dataDate'))} · ${e(date(year.reportDate))}${year.latestActivity ? ' · ' + e(l(['आखिरी गैर-शून्य गतिविधि', 'Latest nonzero activity'])) + ' ' + e(date(year.latestActivity)) : ''}</p>
-        <p>${external(year.url, t('openReport'))}</p></article>`).join('')}
+        <p>${statementLink(ctx, year)}</p></article>`).join('')}
     </div>
   </section>`;
 }
 
 function grantHistory(ctx) {
-  const { t, l, model } = ctx;
+  const { t, l, date, model } = ctx;
   const amount = (grant) => grant.openingInr + grant.receiptsInr - grant.paymentsInr;
   const { grantYears, sources, years } = model.budget;
   return `<section class="section" id="grants">
@@ -416,21 +430,24 @@ function grantHistory(ctx) {
         ${[['बंधित प्राप्ति', 'Tied receipts'], ['बंधित भुगतान', 'Tied payments'], ['बंधित शेष', 'Tied balance'],
           ['अबन्धित प्राप्ति', 'Untied receipts'], ['अबन्धित भुगतान', 'Untied payments'], ['अबन्धित शेष', 'Untied balance']].map((label) => `<th scope="col">${e(l(label))}</th>`).join('')}
         <th scope="col">${e(t('source'))}</th></tr></thead>
-      <tbody>${grantYears.map(({ yearId, url, tied, untied }) => {
+      <tbody>${grantYears.map(({ yearId, asOf, url, tied, untied }) => {
         const year = years.find(({ id }) => id === yearId);
+        const dataUrl = 'https://egramswaraj.gov.in/recExpVpNew.do?' + new URLSearchParams({
+          finYear: yearId, schemeCode: '3287', stateCode: '5', districtCode: '51',
+        });
         return `<tr><th scope="row">${e(year?.label ?? yearId)}${year?.partial ? `<small>${e(t('partial'))}</small>` : ''}</th>
         <td>${money(tied.receiptsInr)}</td><td>${money(tied.paymentsInr)}</td><td>${money(amount(tied))}</td>
         <td>${money(untied.receiptsInr)}</td><td>${money(untied.paymentsInr)}</td><td>${money(amount(untied))}</td>
-        <td>${external(url, t('openReport'))}</td></tr>`;
+        <td>${external(url, t('openReport'))}<small>${external(dataUrl, l(['ज़िले के आँकड़े · कोड 23772 खोजें', 'District data · find code 23772']))}</small><small>${e(date(asOf))}</small></td></tr>`;
       }).join('')}</tbody>
     </table></div>
-    <p class="flow-note">${e(l(['16वें वित्त आयोग के मूल अनुदान का आधा हिस्सा जल प्रबंधन और/या स्वच्छता और ठोस कचरा प्रबंधन के लिए निर्धारित है। 15वें वित्त आयोग की बाकी राशि अपने नियमों के अधीन है।', 'Half of the 16th Finance Commission basic grant is tied to water management and/or sanitation and solid waste. The 15th Finance Commission carryover follows its own rules.']))} ${external(sources.fc16, l(['16वें वित्त आयोग के नियम', '16th Finance Commission grant rules']))}</p>
+    <p class="flow-note">${e(l(['16वें वित्त आयोग के मूल अनुदान का आधा हिस्सा जल प्रबंधन और/या स्वच्छता और ठोस कचरा प्रबंधन के लिए निर्धारित है। 15वें वित्त आयोग की बची राशि पर उसके नियम लागू हैं।', 'Half of the 16th Finance Commission basic grant is tied to water management and/or sanitation and solid waste. The 15th Finance Commission carryover follows its own rules.']))} ${external(sources.fc16 + '#page=5', l(['16वें वित्त आयोग के नियम', '16th Finance Commission grant rules']))} · ${external(sources.fc15, l(['15वें वित्त आयोग के नियम', '15th Finance Commission grant rules']))}</p>
   </section>`;
 }
 
 function planner(ctx) {
   const { t, l, model } = ctx;
-  const { fundPools } = model.budget;
+  const { fundPools, sources } = model.budget;
   const pools = fundPools.map((pool) => ({ ...pool, available: poolAvailable(pool) })).filter((pool) => pool.available !== null);
   const options = model.content.issues.filter((issue) => issue.status !== 'monitoring')
     .flatMap((issue) => issue.options.map((option) => ({ issue, option })));
@@ -441,6 +458,8 @@ function planner(ctx) {
       description: l(['रुपयों में बफ़र तय करें। देखें कि चुने हुए काम और उनका पहले साल का खर्च घटाने के बाद कितनी राशि बचती है।', 'Set a buffer in rupees. See what remains after the selected fixes and their first year of running costs.']),
     })}
     ${pools.length === 0 ? `<p class="notice">${e(l(['नए काम के लिए सत्यापित उपलब्ध राशि अभी दर्ज नहीं है। अपने अनुमान से उदाहरण आज़माएँ।', 'A verified fund balance for new works is still pending. Try an illustrative scenario using your own amounts.']))}</p>` : ''}
+    <p class="flow-note">${e(l(['कामों की प्राथमिकता बदलने का प्रस्ताव रखने से पहले योजना में उस काम की पात्रता और मौजूदा देनदारियों के बाद बची राशि जाँचें। फिर ज़रूरी ग्राम सभा प्रस्ताव और स्वीकृति लें।', 'Before proposing a change in priorities, confirm that the scheme allows the work and check how much remains after existing commitments. Seek any required Gram Sabha resolution and approval.']))}
+      ${external(sources.fc16 + '#page=7', l(['अनुदान उपयोग के नियम', 'Grant-use rules']))} · ${external(sources.act + '#page=48', l(['उत्तराखंड बजट स्वीकृति', 'Uttarakhand budget approval']))}</p>
     ${pools.length ? `<details class="planner-funds"><summary>${e(l(['सत्यापित फंड और आधिकारिक आरक्षित राशि', 'Verified funds and official reserves']))}</summary>
       <ul>${pools.map((pool) => `<li>${external(pool.url, l(pool.title))} · ${money(pool.available)} ${e(l(['नई योजना के लिए', 'for new planning']))}
         ${pool.reserveInr == null ? '' : ` · ${money(pool.reserveInr)} ${e(l(['आधिकारिक आरक्षित राशि', 'official reserve']))}`}</li>`).join('')}</ul>
@@ -450,7 +469,7 @@ function planner(ctx) {
       <label class="filter-field">${e(poolMode)}<select name="pool">
       ${pools.map((pool) => `<option value="${e(pool.id)}" data-available="${pool.available}" data-tags="${e(pool.tags?.join(',') ?? '')}">${e(l(pool.title))} · ${money(pool.available)}</option>`).join('')}
       <option value="illustrative">${e(l(['उदाहरण के लिए अपनी राशि', 'Illustrative scenario']))}</option></select></label>
-      <div data-illustrative><label class="filter-field">${e(l(['मान ली गई उपलब्ध राशि (₹)', 'Assumed available amount (₹)']))}<input name="available" inputmode="numeric" placeholder="100000"></label></div>
+      <div data-illustrative><label class="filter-field">${e(l(['मान ली गई उपलब्ध राशि (₹)', 'Assumed available amount (₹)']))}<input name="available" inputmode="numeric"></label></div>
       <label class="filter-field">${e(l(['अतिरिक्त बफ़र (₹)', 'Additional buffer (₹)']))}<input name="buffer" inputmode="numeric" value="0"></label>
       <details class="planner-choices"><summary>${e(l(['मुद्दे से जुड़ा विकल्प चुनें', 'Choose an issue option']))}</summary><fieldset>
       <legend>${e(l(['पहले साल की लागत', 'First-year costs']))}</legend>
@@ -510,26 +529,25 @@ export function budgetPage(ctx) {
   const latest = years.at(-1);
   const completed = years.filter(({ partial }) => !partial).slice(-5);
   const historical = historicalTotals(completed);
-  const description = l(['पंचायत को कितना पैसा मिला, किस काम पर कितना लगा, और तय बफ़र रखकर आगे क्या किया जा सकता है।', 'See what the Panchayat received, what it paid, and what might fit after setting money aside.']);
+  const description = l(['पंचायत की दर्ज प्राप्ति और भुगतान मूल दस्तावेज़ों के साथ देखें। नए कामों की प्राथमिकता अपने अनुमान से परखें।', 'See the Panchayat’s recorded receipts and payments with their source documents. Try your own assumptions when comparing proposed work.']);
   return { title: t('budget'), description, body: `<div class="container budget-page">
     ${heading(ctx, t('budget'), { label: l(['गंगापुर कबड़वाल · 23772', 'Gangapur Kabdwal · 23772']), description })}
     <section class="section budget-summary-grid">
       <article class="budget-preview"><p class="eyebrow">${e(t('annualSnapshot'))}</p><h2>${e(latest.label)} · ${e(t('partial'))}</h2>
         ${displayStats(ctx, latest)}<p class="meta">${e(t('dataDate'))} · ${e(date(latest.reportDate))}</p>
-        <p>${e(t('spendingUnknown'))}</p>${external(latest.url, t('openReport'))}</article>
+        <p>${e(t('spendingUnknown'))}</p>${statementLink(ctx, latest)}</article>
       <article class="wide-panel budget-summary"><div><p class="eyebrow">${e([completed[0]?.label, completed.at(-1)?.label].filter(Boolean).join(l([' से ', ' to '])))}</p>
         <h2>${e(l(['पिछले पूरे वित्तीय वर्ष', 'Recent completed financial years']))}</h2>
         <div class="data-grid"><div class="stat"><span>${e(t('receipt'))}</span><strong>${money(historical.netReceiptsInr)}</strong></div>
         <div class="stat"><span>${e(t('netPaid'))}</span><strong>${money(historical.netPaymentsInr)}</strong></div></div>
-        <p class="meta">${e(l(['इन योगों में शुरुआती शेष दोबारा नहीं जोड़ा गया है।', 'These totals exclude opening balances.']))}</p></div>
-        <div class="budget-jumps">${action('#planner', t('planner'), 'primary')}${action('#works', t('workLedger'), 'outline')}</div>
+        <p class="meta">${e(l(['योग में हर वित्तीय वर्ष की शुद्ध प्राप्ति और शुद्ध भुगतान जुड़े हैं।', 'Totals add each year’s net receipts and net payments.']))} <a href="#accounts">${e(l(['मूल वार्षिक विवरण देखें', 'View annual source statements']))}</a></p></div>
+        <div class="budget-jumps">${action('#works', t('workLedger'), 'primary')}${action('#planner', t('planner'), 'outline')}</div>
       </article>
     </section>
-    ${planner(ctx)}
-    <section class="section" id="works">${sectionHead(t('workLedger'), { description: l(['राशि के साथ उसका दस्तावेज़ और विभाग देखें। विभाग या नगर निकाय के काम पंचायत की उपलब्ध राशि में शामिल नहीं हैं।', 'See the documented amounts and responsible offices. Departmental and municipal projects sit outside available Panchayat funds.']) })}
-      ${workTable(ctx, model.content.works, { issues: true })}<p class="meta">${e(t('repeated'))} ${e(l(['खाली राशि का अर्थ है कि रिकॉर्ड की पुष्टि बाकी है।', 'A blank amount means the record still needs verification.']))}</p>
+    <section class="section" id="works">${sectionHead(t('workLedger'), { description: l(['हर दर्ज रकम के साथ उसका स्रोत देखें। किसी काम का भुगतान दर्ज करने के लिए उस काम का वाउचर या भुगतान रिकॉर्ड चाहिए।', 'Each published amount has a source beside it. Project spending requires a payment record or voucher for that project.']) })}
+      ${workTable(ctx, model.content.works, { issues: true })}<p class="meta">${e(t('repeated'))} ${e(l(['डैश वाली रकम के लिए दस्तावेज़ की पुष्टि बाकी है।', 'A dash means the amount still needs a verified record.']))}</p>
     </section>
-    ${budgetHistory(ctx)}${grantHistory(ctx)}${termView(ctx)}
+    ${budgetHistory(ctx)}${grantHistory(ctx)}${planner(ctx)}${termView(ctx)}
     <p class="footnotes">${external(sources.portal, 'eGramSwaraj')} · ${external(sources.audit, 'AuditOnline')}</p>
   </div>` };
 }

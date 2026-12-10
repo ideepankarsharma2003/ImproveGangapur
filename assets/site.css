@@ -456,6 +456,10 @@ a:hover { color: var(--terracotta); }
 .data-table th, .data-table td, .worksheet-table th, .worksheet-table td { padding: .8rem .9rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 .data-table thead th, .worksheet-table thead th { background: var(--pine-light); color: var(--pine-dark); font-size: .88rem; font-weight: 800; }
 .data-table tbody th { font-weight: 750; }
+.works-table .amount-evidence { display: grid; gap: .22rem; min-width: 10rem; max-width: 23ch; }
+.amount-value { font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.amount-scope { color: var(--muted); font-weight: 500; }
+.reported-amount { margin-block-start: .65rem; }
 .data-table tbody tr:last-child > *, .worksheet-table tbody tr:last-child > * { border-bottom: 0; }
 .data-table tbody tr:hover > * { background: #f4f6ee; }
 .data-table td[data-number], .data-table th[data-number], .data-table .number { white-space: nowrap; text-align: end; font-variant-numeric: tabular-nums; }

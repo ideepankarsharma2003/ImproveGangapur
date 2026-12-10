@@ -89,7 +89,15 @@ for (const issue of content.issues) {
       assert(range.length === 2 && range[0] <= range[1], option.id + ' has an invalid cost range');
       range.forEach((value) => amount(value, option.id + ' range'));
     }
-    if (option.url) reference(option.url, option.id + '.url');
+    const priced = [option.capitalInr, option.annualInr, option.capitalRangeInr, option.annualRangeInr]
+      .some((value) => value != null);
+    if (priced) {
+      assert(['local', 'benchmark'].includes(option.estimateKind), option.id + ' needs an estimate classification');
+      reference(option.url, option.id + ' needs a cost source');
+      localized(option.sourceLabel, option.id + ' needs a cost source label');
+    } else if (option.url) {
+      reference(option.url, option.id + '.url');
+    }
   }
   if (issue.itinerary) localized(issue.itinerary, issue.id + '.itinerary');
   if (issue.script) localized(issue.script, issue.id + '.script');
@@ -117,6 +125,13 @@ for (const work of content.works) {
   assert(work.issueIds.length > 0 && work.issueIds.every((id) => model.issueById.has(id)), work.id + ' issue references');
   for (const field of ['sanctionInr', 'receivedInr', 'paidInr', 'commitmentInr', 'reportedCostInr']) {
     optionalAmount(work[field], work.id + '.' + field);
+    if (work[field] != null) {
+      const source = work.moneySources?.[field];
+      assert(source, work.id + '.' + field + ' needs an amount-specific source');
+      reference(source.url, work.id + '.' + field + ' source');
+      localized(source.label, work.id + '.' + field + ' source label');
+      localized(source.scope, work.id + '.' + field + ' source scope');
+    }
   }
   reference(work.url, work.id + '.url');
 }
@@ -153,6 +168,7 @@ for (let index = 0; index < budget.years.length; index++) {
 for (const grant of budget.grantYears) {
   assert(budget.years.some((year) => year.id === grant.yearId), 'Grant year without corresponding account');
   reference(grant.url, grant.yearId + '.grant.url');
+  dated(grant.asOf, grant.yearId + '.grant.asOf');
   for (const pool of [grant.tied, grant.untied]) {
     for (const key of ['openingInr', 'receiptsInr', 'paymentsInr']) amount(pool[key], grant.yearId + '.' + key);
   }
