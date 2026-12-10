@@ -7,12 +7,10 @@ const BOUNDARIES = 'https://grammanchitra.gov.in/';
 const DIRECTORY = 'https://www.voiceofvillage.com/panchayat/23772';
 const ELECTIONS = 'https://secresult.uk.gov.in/WinnerListGP.aspx';
 const ELECTION_AREAS = 'https://ceo.uk.gov.in/files/oversease%20election/English/56.pdf#page=1';
-const ROUTE_ASSET = 'assets/';
 
 const mainNav = [
-  ['villages', 'villages'],
   ['issues', 'issues'],
-  ['report', 'report'],
+  ['villages', 'villages'],
   ['budget', 'budget'],
   ['commitments', 'commitments'],
   ['community', 'community'],
@@ -92,12 +90,12 @@ export function layout(ctx, page) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17352a">
+  <meta name="theme-color" content="#f7f4ec">
   <meta name="description" content="${e(page.description || t('homeIntro'))}">
   <meta property="og:title" content="${e(fullTitle)}">
   <meta property="og:description" content="${e(page.description || t('homeIntro'))}">
   <meta property="og:url" content="${e(primary)}">
-  <meta property="og:image" content="${e(model.siteUrl + 'assets/haldwani.webp')}">
+  <meta property="og:image" content="${e(model.siteUrl + photoCredit.image)}">
   <meta property="og:type" content="website">
   <title>${e(fullTitle)}</title>
   <link rel="canonical" href="${e(primary)}">
@@ -105,24 +103,30 @@ export function layout(ctx, page) {
   <link rel="alternate" hreflang="en" href="${e(english)}">
   <link rel="icon" href="${file('assets/favicon.png')}" type="image/png">
   <link rel="stylesheet" href="${file('assets/site.css')}">
+  ${route === '' ? `<link rel="stylesheet" href="${file('assets/editorial.css')}">` : ''}
   <script type="module" src="${file('assets/site.mjs')}"></script>
 </head>
 <body class="${route === '' ? 'home-page' : 'inner-page'} ${route === 'worksheet' ? 'worksheet-page' : ''}">
   <a class="skip-link" href="#main">${e(t('skip'))}</a>
   <header class="site-header"><div class="container header-inner">
     <a class="brand" href="${url('')}" aria-label="${e(t('brand') + ' · ' + t('home'))}">
-      <span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-icon" aria-hidden="true"></span>
       <span class="brand-text"><strong>${e(t('brand'))}</strong><small>${e(t('brandSub'))}</small></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="${e(t('navigation'))}">${navLinks}</nav>
-    <a class="lang-link" data-language-switch href="${other}" hreflang="${lang === 'hi' ? 'en' : 'hi'}" lang="${lang === 'hi' ? 'en' : 'hi'}">${e(t('localeSwitch'))}</a>
-    <button class="menu-toggle" data-menu-toggle aria-controls="site-nav" aria-expanded="false" type="button" aria-label="${e(t('navigation'))}"><span aria-hidden="true">☰</span></button>
+    <div class="header-actions">
+      <a class="lang-link" data-language-switch href="${other}" hreflang="${lang === 'hi' ? 'en' : 'hi'}" lang="${lang === 'hi' ? 'en' : 'hi'}">${e(t('localeSwitch'))}</a>
+      <a class="nav-report"${route === 'report' ? ' aria-current="page"' : ''} href="${url('report')}">${e(t('reportShort'))}</a>
+      <button class="menu-toggle" data-menu-toggle aria-controls="site-nav" aria-expanded="false" type="button" aria-label="${e(t('navigation'))}"><span class="menu-mark" aria-hidden="true"></span></button>
+    </div>
   </div></header>
   <main id="main" tabindex="-1">${page.body}</main>
   <footer class="site-footer"><div class="container footer-inner">
-    <div><a class="footer-brand" href="${url('')}">${e(t('brand'))} <span>· ${e(t('brandSub'))}</span></a><p>${e(t('footerTagline'))}</p></div>
+    <div class="footer-identity"><a class="footer-brand" href="${url('')}">${e(t('brand'))}</a><p>${e(t('footerTagline'))}</p>
+      ${model.portfolio ? `<p class="footer-credit">${e(ctx.l(['परियोजना संचालक', 'Project by']))} ${external(model.portfolio.url, ctx.l(model.portfolio.name))}</p>` : ''}</div>
     <nav aria-label="${e(ctx.l(['अधिक जानकारी', 'More information']))}">
       <a href="${url('report')}">${e(t('report'))}</a><a href="${url('tours')}">${e(t('tours'))}</a><a href="${url('worksheet')}">${e(t('worksheet'))}</a><a href="${url('about')}">${e(t('about'))}</a>
+      ${model.portfolio ? external(model.portfolio.url, t('portfolio')) : ''}
     </nav>
   </div></footer>
 </body>
@@ -167,36 +171,50 @@ function displayStats(ctx, year) {
 export function home(ctx) {
   const { t, l, url, file, model } = ctx;
   const latest = model.budget.years.at(-1);
-  const featured = model.content.issues.filter((issue) => issue.status !== 'monitoring').slice(0, 3);
-  const hero = `<section class="container hero-container"><div class="hero">
-    <img class="hero-image" src="${file(ROUTE_ASSET + 'haldwani.webp')}" srcset="${file(ROUTE_ASSET + 'haldwani-small.webp')} 900w, ${file(ROUTE_ASSET + 'haldwani.webp')} 1800w" sizes="(min-width: 1400px) 1320px, 100vw" width="1800" height="1121" fetchpriority="high" alt="">
-    <div class="hero-content"><p class="hero-eyebrow">${icon('map')} ${e(t('localArea'))}</p>
-      <h1 class="hero-title"><span>${e(t('homeTitleA'))}</span><span>${e(t('homeTitleB'))}</span></h1>
-      <p class="hero-lead">${e(t('homeIntro'))}</p>
-      <div class="hero-actions">${action(url('report'), t('report'), 'primary')}${action(url('issues'), t('explore'), 'secondary')}</div>
-    </div><p class="hero-photo-credit">${e(t('photo'))}</p>
-  </div></section>`;
-  const overview = `<section class="container section home-overview">
-    <div>${sectionHead(t('directory'), { eyebrow: l(['ग्राम पंचायत · 23772', 'Gram Panchayat · 23772']) })}
-      ${villageList(ctx)}
+  const featured = model.content.issues.filter((issue) => issue.tag !== 'roads' && issue.status !== 'monitoring').slice(0, 3);
+  const roadUrl = url('issues/monsoon-waterlogging') + '#road-options';
+  const photoTitle = l(photoCredit.title);
+  const feature = `<header class="editorial-masthead">
+    <div class="masthead-heading">
+      <p class="masthead-kicker">${e(t('localArea'))}</p>
+      <h1 class="masthead-title"><span>${e(t('homeTitleA'))}</span><span>${e(t('homeTitleB'))}</span></h1>
     </div>
-    <aside class="budget-preview"><p class="eyebrow">${e(t('annualSnapshot'))}</p>
-      <h2>${e(latest.label)} <span class="tag">${e(t('partial'))}</span></h2>
+    <div class="masthead-intro"><p>${e(t('homeIntro'))}</p>
+      <div class="masthead-actions">${action(url('issues'), l(['मुद्दे देखें', 'Browse issues']), 'primary')}${action(url('budget'), l(['बजट देखें', 'View budget']), 'outline')}</div>
+    </div>
+  </header>
+  <a class="field-feature" href="${e(roadUrl)}">
+    <img class="field-feature-image" src="${file(photoCredit.image)}" srcset="${file(photoCredit.smallImage)} 900w, ${file(photoCredit.image)} 1600w" sizes="(min-width: 1400px) 1300px, 100vw" width="1600" height="727" fetchpriority="high" alt="">
+    <div class="field-feature-copy">
+      <p class="eyebrow">${e(l(['सड़क और जल निकासी', 'Roads and drainage']))}</p>
+      <h2>${e(l(['गाँव की सड़क बार-बार क्यों टूटती है?', 'Why does the village road keep breaking?']))}</h2>
+      <span class="field-feature-link">${e(l(['समाधान और लागत की तुलना', 'Compare fixes and costs']))}</span>
+    </div>
+    <span class="field-feature-credit">${e(l(['क्षेत्रीय दृश्य', 'Regional view']))} · ${e(photoTitle)}</span>
+  </a>`;
+  const overview = `<section class="home-signal">
+    <section class="home-villages">
+      ${sectionHead(t('directory'), { link: `<a class="section-link" href="${url('villages')}">${e(l(['गाँवों की पूरी सूची', 'Village directory']))}</a>` })}
+      <ol class="place-list">${model.content.villages.map((village) => `<li><a class="place-link" href="${url('villages/' + village.id)}"><span class="place-dot" aria-hidden="true"></span><strong>${e(l(village.name))}</strong></a></li>`).join('')}</ol>
+    </section>
+    <section class="home-ledger">
+      <p class="eyebrow">${e(t('annualSnapshot'))} · ${e(latest.label)} ${latest.partial ? '· ' + e(t('partial')) : ''}</p>
+      <h2 class="visually-hidden">${e(t('budget'))}</h2>
       ${displayStats(ctx, latest)}
       <p class="meta">${e(t('spendingUnknown'))}</p>
-      ${action(url('budget'), t('viewBudget'), 'outline')}
-    </aside>
+      <a class="section-link" href="${url('budget')}">${e(t('viewBudget'))}</a>
+    </section>
   </section>`;
-  const cases = `<section class="container section">
-    ${sectionHead(t('issuePreview'), { eyebrow: t('issues'), link: `<a class="section-link" href="${url('issues')}">${e(t('viewAll'))}</a>` })}
+  const cases = `<section class="home-issue-section">
+    ${sectionHead(l(['और क्या बदल सकता है?', 'More issues to explore']), { link: `<a class="section-link" href="${url('issues')}">${e(t('viewAll'))}</a>` })}
     <div class="card-grid">${featured.map((issue) => issueCard(ctx, issue)).join('')}</div>
   </section>`;
-  const last = `<section class="container section home-callout"><div class="wide-panel">
-    <div><p class="eyebrow">${e(t('commitments'))}</p><h2>${e(l(['ग्राम सभा में कौन-से सवाल रखें?', 'What should we ask in the Gram Sabha?']))}</h2>
-    <p>${e(l(['काम, बजट, समयसीमा और नतीजे पर सभी उम्मीदवारों से एक जैसे सवाल पूछें।', 'Ask every candidate the same questions about work, funding, deadlines, and results.']))}</p></div>
-    ${action(url('worksheet'), t('worksheet'), 'outline')}
-  </div></section>`;
-  return { title: t('home'), body: hero + overview + cases + last };
+  const last = `<section class="home-contribute">
+    <div><h2>${e(l(['आपके गाँव में क्या दिखा?', 'What have you seen in your village?']))}</h2>
+    <p>${e(l(['फ़ोन का वीडियो, फ़ोटो का लिंक या कुछ पंक्तियाँ निजी समीक्षा के लिए भेजें।', 'Send a phone clip, a photo link, or a few lines for private review.']))}</p></div>
+    ${action(url('report'), t('report'), 'outline')}
+  </section>`;
+  return { title: t('home'), body: `<div class="container editorial-home">${feature}${overview}${cases}${last}</div>` };
 }
 
 export function villagesPage(ctx) {
@@ -617,8 +635,10 @@ export function aboutPage(ctx) {
         ${model.contactEmail ? `<p>${e(l(['मुद्दे का लिंक, जगह, तारीख और संबंधित रिकॉर्ड भेजें।', 'Include the issue link, place, date, and relevant record.']))} ${external('mailto:' + model.contactEmail, model.contactEmail)}</p>` :
         ''}</section>
       <section><h2>${e(l(['तस्वीर का श्रेय', 'Photograph credit']))}</h2><p>
-      ${external(photoCredit.source, 'Kathghariya, Haldwani')} · ${e(photoCredit.author)} · ${external(photoCredit.license, 'CC BY-SA 4.0')}.
+      ${external(photoCredit.source, l(photoCredit.title))} · ${e(photoCredit.author)} · ${external(photoCredit.license, 'CC BY-SA 4.0')}.
       ${e(l(['तस्वीर का आकार वेब के लिए बदला गया है।', 'The image was resized for the site.']))}</p></section>
+      ${model.portfolio ? `<section><h2>${e(l(['इस परियोजना के पीछे', 'Behind this project']))}</h2>
+      <p>${external(model.portfolio.url, l(model.portfolio.name))} · ${e(t('portfolio'))}</p></section>` : ''}
     </div>
     <aside class="side-panel info-panel"><h2>${e(t('sources'))}</h2><ul class="source-list">
       <li>${external(BOUNDARIES, t('villageMap'))}</li>

@@ -5,6 +5,7 @@ import { prepareReport, analysisBrief } from '../assets/resident-report.mjs';
 import { discountedRoadCost } from '../assets/road-lifecycle.mjs';
 
 const data = JSON.parse(readFileSync('data/budget.json', 'utf8'));
+const { portfolio } = JSON.parse(readFileSync('data/site.json', 'utf8'));
 const latest = data.years.at(-1);
 const fixture = {
   id: '2025-2026', partial: false, openingInr: 498184, receiptsInr: 1219000,
@@ -50,10 +51,14 @@ assert.equal(discountedRoadCost({ initialInr: 100000, annualInr: 1000, renewalIn
 assert.equal(discountedRoadCost({ initialInr: 500, annualInr: 50, renewalInr: 100, renewalEveryYears: 20, horizonYears: 20, discountPct: 0 }), 1500);
 assert.equal(discountedRoadCost({ initialInr: 500, annualInr: 50, renewalInr: 100, horizonYears: 20, discountPct: 0 }), null);
 for (const folder of ['dist', 'dist/en']) {
+  const home = readFileSync(folder + '/index.html', 'utf8');
+  assert(home.includes('class="field-feature"') && home.includes('field-hero.webp'));
+  assert(home.includes('/monsoon-waterlogging/#road-options') && home.includes('href="' + portfolio.url + '"'));
+  assert(readFileSync(folder + '/about/index.html', 'utf8').includes('href="' + portfolio.url + '"'));
   const intake = readFileSync(folder + '/report/index.html', 'utf8');
   assert(intake.includes('data-report-transport method="post"'));
   assert(intake.includes('name="entry.610661178"'));
   const road = readFileSync(folder + '/issues/monsoon-waterlogging/index.html', 'utf8');
   assert(road.includes('id="road-options"') && road.includes('data-road-lifecycle'));
 }
-console.log('Accounting, funding, resident intake, and road comparisons passed.');
+console.log('Editorial navigation, portfolio links, accounting, resident intake, and road comparisons passed.');

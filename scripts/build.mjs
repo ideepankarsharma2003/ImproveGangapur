@@ -16,7 +16,7 @@ const config = read('data/site.json');
 const baseUrl = new URL(process.env.SITE_URL || config.siteUrl);
 baseUrl.pathname = baseUrl.pathname.replace(/\/?$/, '/');
 const model = {
-  content, budget, siteUrl: baseUrl.href, contactEmail: config.contactEmail, reportIntake: config.reportIntake,
+  content, budget, siteUrl: baseUrl.href, contactEmail: config.contactEmail, reportIntake: config.reportIntake, portfolio: config.portfolio,
   villageById: new Map(content.villages.map((village) => [village.id, village])),
   issueById: new Map(content.issues.map((issue) => [issue.id, issue])),
 };
@@ -41,6 +41,10 @@ const fields = (row, names) => names.forEach((key) => localized(row[key], row.id
 
 assert.equal(baseUrl.protocol, 'https:', 'The public site metadata uses HTTPS');
 assert(!config.contactEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.contactEmail), 'Invalid project inbox');
+if (config.portfolio) {
+  reference(config.portfolio.url, 'Personal portfolio');
+  localized(config.portfolio.name, 'Portfolio owner');
+}
 if (config.reportIntake) {
   const { post, response, entry, upload, communityUrl } = config.reportIntake;
   for (const [kind, value] of [['formResponse', post], ['viewform', response], ['viewform', upload?.url]].filter(([, value]) => value)) {

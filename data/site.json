@@ -1,6 +1,10 @@
 {
   "siteUrl": "https://ideepankarsharma2003.github.io/ImproveGangapur/",
   "contactEmail": null,
+  "portfolio": {
+    "url": "https://ideepankarsharma2003.github.io/",
+    "name": { "hi": "दीपांकर शर्मा", "en": "Deepankar Sharma" }
+  },
   "reportIntake": {
     "response": "https://docs.google.com/forms/d/e/1FAIpQLSc9KGvraUYj4k9t0yHhJrG792etzNiK4g9tBjtdv0HnkczvYw/viewform",
     "post": "https://docs.google.com/forms/d/e/1FAIpQLSc9KGvraUYj4k9t0yHhJrG792etzNiK4g9tBjtdv0HnkczvYw/formResponse",

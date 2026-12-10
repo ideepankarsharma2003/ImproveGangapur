@@ -1,6 +1,6 @@
 const copy = {
   brand: ['गंगापुर कबड़वाल', 'Gangapur Kabdwal'],
-  brandSub: ['जन-पहल', 'Civic initiative'],
+  brandSub: ['जन-पहल', 'Community reporting'],
   home: ['मुखपृष्ठ', 'Home'],
   villages: ['गाँव', 'Villages'],
   issues: ['मुद्दे', 'Issues'],
@@ -9,23 +9,22 @@ const copy = {
   community: ['जन योगदान', 'Community'],
   tours: ['मैदानी रिपोर्ट', 'Field reports'],
   report: ['मुद्दा भेजें', 'Report an issue'],
+  reportShort: ['मुद्दा भेजें', 'Report'],
+  portfolio: ['पोर्टफ़ोलियो', 'Portfolio'],
   review: ['समीक्षा की तैयारी', 'Prepare a review'],
   about: ['परियोजना के बारे में', 'About'],
   worksheet: ['उम्मीदवारों की प्रश्नावली', 'Candidate worksheet'],
   skip: ['मुख्य सामग्री पर जाएँ', 'Skip to content'],
   navigation: ['मुख्य नेविगेशन', 'Main navigation'],
-  explore: ['मुद्दे देखें', 'Explore the issues'],
   viewBudget: ['बजट देखें', 'Explore the budget'],
   viewAll: ['सभी मुद्दे देखें', 'See all issues'],
   readIssue: ['मुद्दा पढ़ें', 'Read issue'],
   directory: ['हमारे पाँच गाँव', 'Our five villages'],
   localArea: ['हल्द्वानी ब्लॉक · नैनीताल, उत्तराखंड', 'Haldwani block · Nainital, Uttarakhand'],
-  homeTitleA: ['गाँवों के मुद्दे,', 'Village issues,'],
-  homeTitleB: ['समाधान और बजट', 'solutions and budgets'],
-  homeIntro: ['पाँच गाँवों की समस्याएँ, उनके संभावित समाधान और खर्च का हिसाब। ग्राम सभा में बात करने के लिए एक साझा रिकॉर्ड।', 'Local issues, practical fixes, and what they could cost. A shared record to take to the Gram Sabha.'],
-  photo: ['क्षेत्रीय तस्वीर · काठघरिया, हल्द्वानी', 'Regional photograph · Kathghariya, Haldwani'],
+  homeTitleA: ['गंगापुर की', 'The Gangapur'],
+  homeTitleB: ['ज़मीनी तस्वीर', 'field journal'],
+  homeIntro: ['पाँच गाँवों के मुद्दों पर प्रमाण, संभावित समाधान और उनके खर्च का हिसाब।', 'Explore issues across five villages, the evidence behind them, and what possible fixes could cost.'],
   issueLead: ['मुद्दे गाँव, विषय और स्थिति के अनुसार ढूँढें।', 'Find issues by village, topic, and status.'],
-  issuePreview: ['पहले किन मुद्दों पर काम करें?', 'Which issues should come first?'],
   annualSnapshot: ['पंचायत के खाते', 'Panchayat accounts'],
   publishedBalance: ['गणना किया गया शेष', 'Calculated balance'],
   receipt: ['प्राप्ति', 'Receipts'],
@@ -101,7 +100,7 @@ const copy = {
   terms: ['कार्यालय और कार्यकाल', 'Offices and terms'],
   dataDisclaimer: ['यह नागरिक पहल है। वित्तीय स्थिति के लिए मूल सरकारी रिकॉर्ड देखें।', 'An independent civic initiative. Check the original government records for financial status.'],
   localeSwitch: ['English', 'हिन्दी'],
-  footerTagline: ['ग्राम सभा के लिए खुले रिकॉर्ड', 'Open records for the Gram Sabha'],
+  footerTagline: ['गाँवों की स्वतंत्र नागरिक पहल', 'An independent community project'],
   code: ['एलजीडी कोड', 'LGD code'],
 };
 
@@ -150,7 +149,10 @@ export function formatDate(date, lang) {
 }
 
 export const photoCredit = {
-  source: 'https://commons.wikimedia.org/wiki/File:Kathghariya,_Haldwani.jpg',
+  source: 'https://commons.wikimedia.org/wiki/File:Chhota_Kailash_through_morning_mists_from_Haldwani,_Nainital_region._Haldwani.jpg',
   license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  author: 'ArmouredCyborg',
+  author: 'Quasarnasa',
+  title: ['हल्द्वानी से दिखता छोटा कैलाश', 'Chhota Kailash from Haldwani'],
+  image: 'assets/field-hero.webp',
+  smallImage: 'assets/field-hero-small.webp',
 };

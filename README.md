@@ -23,4 +23,4 @@ The build has no npm dependencies. GitHub Pages publishes the generated `dist` d
 
 ## Sources and artwork
 
-Source links appear beside records on the site. The cover photograph is [Kathghariya, Haldwani](https://commons.wikimedia.org/wiki/File:Kathghariya,_Haldwani.jpg) by ArmouredCyborg, resized for the web under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Noto Sans Devanagari is distributed under its included SIL Open Font License.
+Source links appear beside records on the site. The cover photograph is [Chhota Kailash from Haldwani](https://commons.wikimedia.org/wiki/File:Chhota_Kailash_through_morning_mists_from_Haldwani,_Nainital_region._Haldwani.jpg) by Quasarnasa, resized and re-encoded for the web under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Fraunces, Noto Sans Devanagari, and Noto Serif Devanagari are distributed under their included SIL Open Font Licenses. The portfolio credit uses the owner and URL in `data/site.json`.
