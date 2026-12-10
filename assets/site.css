@@ -749,10 +749,8 @@ label.choice-card, .choice-card {
 html:not(.js) .js-only { display: none; }
 .brand-icon { background: var(--pine) url("favicon.png") center / cover no-repeat; }
 .symbol { display: inline-block; flex: none; font-family: system-ui, sans-serif; line-height: 1; }
-.symbol-chevron { margin-inline-start: .2rem; font-size: 1.25em; }
 .village-marker { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--pine-light); color: var(--pine); }
-.village-link > .symbol-chevron { color: var(--muted); }
-.village-link:hover > .symbol-chevron { color: var(--pine); }
+.village-link .village-name { flex: 1; }
 .village-list > li { list-style: none; }
 .budget-summary-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.2rem; }
 .budget-summary { align-items: start; flex-direction: column; }

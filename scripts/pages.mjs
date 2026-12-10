@@ -50,7 +50,7 @@ export function createContext(route, lang, model) {
 function icon(kind) {
   const names = {
     home: '⌂', water: '≋', drop: '◈', leaf: '❧', road: '↔', records: '▤', map: '⌖',
-    chevron: '›', bullet: '•', camera: '◉', wallet: '₹',
+    bullet: '•',
   };
   return `<span aria-hidden="true" class="symbol symbol-${kind}">${names[kind] ?? names.bullet}</span>`;
 }
@@ -131,7 +131,7 @@ function villageList(ctx) {
   const { t, l, url, model } = ctx;
   return `<ul class="village-list">${model.content.villages.map((village) => `<li><a class="village-link" href="${url('villages/' + village.id)}">
     <span class="village-marker" aria-hidden="true">${icon('map')}</span><span class="village-name">${e(l(village.name))}</span>
-    <span class="village-code"><span class="visually-hidden">${e(t('code'))} </span>${e(village.code)}</span>${icon('chevron')}
+    <span class="village-code"><span class="visually-hidden">${e(t('code'))} </span>${e(village.code)}</span>
   </a></li>`).join('')}</ul>`;
 }
 
@@ -150,7 +150,7 @@ function issueCard(ctx, issue) {
     <h3 class="card-title"><a href="${url('issues/' + issue.id)}">${e(l(issue.title))}</a></h3>
     <p class="card-summary">${e(l(issue.summary))}</p>
     <div class="card-footer"><span>${e(villages.length === 1 ? l(villages[0].name) : villages.length > 1 ? l([villages.length + ' गाँव', villages.length + ' villages']) : l(['पंचायत स्तर', 'Panchayat-wide']))}</span>
-    <a href="${url('issues/' + issue.id)}" aria-label="${e(t('readIssue') + ' · ' + l(issue.title))}">${e(t('readIssue'))} ${icon('chevron')}</a></div>
+    <a href="${url('issues/' + issue.id)}" aria-label="${e(t('readIssue') + ' · ' + l(issue.title))}">${e(t('readIssue'))}</a></div>
   </article>`;
 }
 
@@ -186,7 +186,7 @@ export function home(ctx) {
     </aside>
   </section>`;
   const cases = `<section class="container section">
-    ${sectionHead(t('issuePreview'), { eyebrow: t('issues'), link: `<a class="section-link" href="${url('issues')}">${e(t('viewAll'))} ${icon('chevron')}</a>` })}
+    ${sectionHead(t('issuePreview'), { eyebrow: t('issues'), link: `<a class="section-link" href="${url('issues')}">${e(t('viewAll'))}</a>` })}
     <div class="card-grid">${featured.map((issue) => issueCard(ctx, issue)).join('')}</div>
   </section>`;
   const last = `<section class="container section home-callout"><div class="wide-panel">
@@ -565,7 +565,7 @@ export function toursPage(ctx) {
     ${heading(ctx, t('tours'), { description })}
     <section class="section">
       <div class="gallery">${issues.map((issue) => `<div>${media(ctx, issue)}
-      ${issue.itinerary ? `<p>${e(l(issue.itinerary))}</p>` : ''}<p><a href="${url('issues/' + issue.id)}">${e(t('readIssue'))} ${icon('chevron')}</a></p></div>`).join('')}</div>
+      ${issue.itinerary ? `<p>${e(l(issue.itinerary))}</p>` : ''}<p><a href="${url('issues/' + issue.id)}">${e(t('readIssue'))}</a></p></div>`).join('')}</div>
     </section></div>` };
 }
 
